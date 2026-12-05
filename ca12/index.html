@@ -143,7 +143,7 @@ footer b{color:#fff;display:block;font:700 14px/1.4 Outfit;margin-bottom:4px}
         </div>
         <div class="ctrls" id="ligpick"></div>
       </div>
-      <dl class="facts"><div class="fact"><dt>Hedef tahmininde sıklık</dt><dd>%30,2<span>SwissTargetPrediction’da 3. sırada çıkan hedef</span></dd></div><div class="fact"><dt>En iyi docking skoru</dt><dd>-10,16<span>kkal/mol · LN-22 (kütüphanedeki türev bileşik)</span></dd></div><div class="fact"><dt>En iyi doğal bileşik</dt><dd>-9,34<span>5-amino-1-(5-fosfo-D-ribozil)imidazol-4-karboksilat</span></dd></div></dl>
+      <dl class="facts"><div class="fact"><dt>Hedef tahmininde sıklık</dt><dd>%30,2<span>SwissTargetPrediction’da 3. sırada çıkan hedef</span></dd></div><div class="fact"><dt>En iyi docking skoru</dt><dd>-10,16<span>kkal/mol · LN-22 (kütüphanenin LN serisinden)</span></dd></div><div class="fact"><dt>En iyi doğal bileşik</dt><dd>-9,34<span>5-amino-1-(5-fosfo-D-ribozil)imidazol-4-karboksilat</span></dd></div></dl>
     </div>
   </div>
 </header>
@@ -171,7 +171,7 @@ footer b{color:#fff;display:block;font:700 14px/1.4 Outfit;margin-bottom:4px}
         <div class="card">
           <h3>Bu ne demek? Üç cümlede</h3>
           <p class="sub">Akademik terim yok, kapı kilidi benzetmesi var.</p>
-          <ul class="simple"><li><span class="n">1</span><span><strong>CA XII tümörün dışarı açılan kapısı.</strong><span>Hücre zarında durup tümörün çevresini asit tutar; sağlıklı dokuda pek bulunmaz.</span></span></li><li><span class="n">2</span><span><strong>En iyi skor -10,16.</strong><span>Bu, CA II’de bulduğumuz en iyi değerden de güçlü bir bağlanma tahmini.</span></span></li><li><span class="n">3</span><span><strong>Aynı molekül iki hedefte de iyi.</strong><span>(S)-tetrahidrodipikolinat hem CA II hem CA XII’de ilk üçte: projenin “çift hedefli ilaç” fikrini destekleyen kısım.</span></span></li><li><span class="n">4</span><span><strong>LN-22 doğal bir sorgum bileşiği değil.</strong><span>Kütüphaneye eklenmiş türev (child) bileşik, bu yüzden sayfada doğal bileşiklerin en iyisi ayrıca gösterildi.</span></span></li></ul>
+          <ul class="simple"><li><span class="n">1</span><span><strong>CA XII tümörün dışarı açılan kapısı.</strong><span>Hücre zarında durup tümörün çevresini asit tutar; sağlıklı dokuda pek bulunmaz.</span></span></li><li><span class="n">2</span><span><strong>En iyi skor -10,16.</strong><span>Bu, CA II’de bulduğumuz en iyi değerden de güçlü bir bağlanma tahmini.</span></span></li><li><span class="n">3</span><span><strong>Aynı molekül iki hedefte de iyi.</strong><span>(S)-tetrahidrodipikolinat hem CA II hem CA XII’de ilk üçte: projenin “çift hedefli ilaç” fikrini destekleyen kısım.</span></span></li><li><span class="n">4</span><span><strong>En iyi skoru alan molekül çok büyük.</strong><span>LN-22’nin molekül ağırlığı 744 Da ve 26 dönebilen bağı var; Lipinski’nin iki kuralını birden çiğniyor. Yani iyi bağlansa da ağızdan alınacak bir ilaç profiline uymuyor. Onun hemen ardındaki küçük doğal bileşikler bu açıdan daha umut verici.</span></span></li></ul>
         </div>
       </div>
 
@@ -222,7 +222,7 @@ footer b{color:#fff;display:block;font:700 14px/1.4 Outfit;margin-bottom:4px}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/3Dmol/2.4.2/3Dmol-min.js"></script>
 <script>
 {
-const DATA = {"prot": "ca12_prot.pdb", "cofactors": ["ZN"], "ligs": [{"file": "ca12_lig_top.pdb", "label": "1. LN-22"}, {"file": "ca12_lig_k.pdb", "label": "2. Fosforibozil-imidazol karboksilat"}], "bars": [{"name": "LN-22", "sub": "kütüphane türevi · 1. sıra", "v": -10.157}, {"name": "5-amino-fosforibozil-imidazol-4-karboksilat", "sub": "sorgum · 2. sıra", "v": -9.341}, {"name": "(S)-2,3,4,5-tetrahidrodipikolinat", "sub": "sorgum · 3. sıra · CA II’de de 1. sıradaydı", "v": -9.316}, {"name": "2-süksinilbenzoat", "sub": "sorgum · 4. sıra", "v": -9.278}, {"name": "Asetazolamid", "sub": "ilaç · CA inhibitörü (CA II kıyası)", "v": -7.5, "drug": true}], "bins": [[-11, -10, 1], [-10, -9, 9], [-9, -8, 73], [-8, -7, 64], [-7, -6, 67], [-6, -5, 51], [-5, -4, 57], [-4, -3, 34], [-3, -2, 7], [-2, -1, 3], [-1, 0, 0], [0, 1, 1]]};
+const DATA = {"prot": "ca12_prot.pdb", "cofactors": ["ZN"], "ligs": [{"file": "ca12_lig_top.pdb", "label": "1. LN-22"}, {"file": "ca12_lig_k.pdb", "label": "2. Fosforibozil-imidazol karboksilat"}], "bars": [{"name": "LN-22", "sub": "LN serisi · 1. sıra", "v": -10.157}, {"name": "5-amino-fosforibozil-imidazol-4-karboksilat", "sub": "sorgum · 2. sıra", "v": -9.341}, {"name": "(S)-2,3,4,5-tetrahidrodipikolinat", "sub": "sorgum · 3. sıra · CA II’de de 1. sıradaydı", "v": -9.316}, {"name": "2-süksinilbenzoat", "sub": "sorgum · 4. sıra", "v": -9.278}, {"name": "Asetazolamid", "sub": "ilaç · CA inhibitörü (CA II kıyası)", "v": -7.5, "drug": true}], "bins": [[-11, -10, 1], [-10, -9, 9], [-9, -8, 73], [-8, -7, 64], [-7, -6, 67], [-6, -5, 51], [-5, -4, 57], [-4, -3, 34], [-3, -2, 7], [-2, -1, 3], [-1, 0, 0], [0, 1, 1]]};
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* ---------- bars ---------- */

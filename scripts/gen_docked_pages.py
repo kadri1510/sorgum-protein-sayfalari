@@ -562,14 +562,14 @@ PAGES['ca12'] = dict(
          'kütüphanesi bu izoforma karşı da tarandı.',
     facts=facts([
         ('Hedef tahmininde sıklık', '%30,2', 'SwissTargetPrediction’da 3. sırada çıkan hedef'),
-        ('En iyi docking skoru', '-10,16', 'kkal/mol · LN-22 (kütüphanedeki türev bileşik)'),
+        ('En iyi docking skoru', '-10,16', 'kkal/mol · LN-22 (kütüphanenin LN serisinden)'),
         ('En iyi doğal bileşik', '-9,34', '5-amino-1-(5-fosfo-D-ribozil)imidazol-4-karboksilat'),
     ]),
     ligs=[('ca12_lig_top.pdb', '1. LN-22'),
           ('ca12_lig_k.pdb', '2. Fosforibozil-imidazol karboksilat')],
     cofactors=['ZN'],
     bars=[
-        dict(name='LN-22', sub='kütüphane türevi · 1. sıra', v=-10.157),
+        dict(name='LN-22', sub='LN serisi · 1. sıra', v=-10.157),
         dict(name='5-amino-fosforibozil-imidazol-4-karboksilat', sub='sorgum · 2. sıra', v=-9.341),
         dict(name='(S)-2,3,4,5-tetrahidrodipikolinat', sub='sorgum · 3. sıra · CA II’de de 1. sıradaydı', v=-9.316),
         dict(name='2-süksinilbenzoat', sub='sorgum · 4. sıra', v=-9.278),
@@ -583,8 +583,9 @@ PAGES['ca12'] = dict(
         ('En iyi skor -10,16.', 'Bu, CA II’de bulduğumuz en iyi değerden de güçlü bir bağlanma tahmini.'),
         ('Aynı molekül iki hedefte de iyi.', '(S)-tetrahidrodipikolinat hem CA II hem CA XII’de ilk üçte: '
          'projenin “çift hedefli ilaç” fikrini destekleyen kısım.'),
-        ('LN-22 doğal bir sorgum bileşiği değil.', 'Kütüphaneye eklenmiş türev (child) bileşik, bu yüzden '
-         'sayfada doğal bileşiklerin en iyisi ayrıca gösterildi.'),
+        ('En iyi skoru alan molekül çok büyük.', 'LN-22’nin molekül ağırlığı 744 Da ve 26 dönebilen bağı '
+         'var; Lipinski’nin iki kuralını birden çiğniyor. Yani iyi bağlansa da ağızdan alınacak bir ilaç '
+         'profiline uymuyor. Onun hemen ardındaki küçük doğal bileşikler bu açıdan daha umut verici.'),
     ]),
     ntotal='367',
     rng='367 bileşik -10,16 ile +0,93 kkal/mol arasında skor verdi. 84 tanesi -8’den iyi, 10 tanesi -9’dan iyi.',
