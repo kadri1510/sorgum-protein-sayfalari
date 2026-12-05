@@ -164,11 +164,11 @@ footer b{color:#fff;display:block;font:700 14px/1.4 Outfit;margin-bottom:4px}
     <div id="results" hidden>
       <div class="rgrid">
         <div class="card">
-          <h3>Sorgum bileşikleri, piyasadaki ilaçlarla yan yana</h3>
+          <h3>__BARTITLE__</h3>
           <p class="sub">Çubuk ne kadar uzunsa bağlanma o kadar güçlü. Birim: kkal/mol (eksi değer iyidir).</p>
           <div id="bars"></div>
           <p class="legend"><span><b style="background:var(--sprout)"></b>Sorgum bileşiği</span>
-            <span><b style="background:light-dark(#8a8f80,#6e7a66)"></b>Bilinen ilaç (kıyas)</span></p>
+            <span><b style="background:light-dark(#8a8f80,#6e7a66)"></b>__BARLEGEND__</span></p>
           <p class="note">__DRUGNOTE__</p>
         </div>
         <div class="card">
@@ -564,6 +564,8 @@ PAGES['akr1b1'] = dict(
     badge='Şeker yolu enzimi · tümör ilerlemesi',
     pdb='8FH5',
     scoretag='Ayrı tarama · gerçek sonuçlar',
+    bartitle='Sorgum bileşikleri, enzimin kendi inhibitörüyle yan yana',
+    barlegend='Referans inhibitör (XXQ)',
     hownote='Sorgum bileşik kütüphanesi AKR1B1 için ayrı bir taramayla denendi: 408 bileşik, '
             '8FH5 numaralı insan AKR1B1 yapısı, kıyas çizgisi olarak yapının kendi bağlı ligandı '
             '(XXQ) aynı koşullarda yeniden yerleştirildi.',
@@ -659,6 +661,8 @@ def build(tag, urls):
                  ('__SCORETAG__', p.get('scoretag', 'Glide SP · gerçek sonuçlar')),
                  ('__HOWNOTE__', p.get('hownote', HOWNOTE_DEFAULT)),
                  ('__DATANOTE__', p.get('datanote', DATANOTE_DEFAULT)),
+                 ('__BARTITLE__', p.get('bartitle', 'Sorgum bileşikleri, piyasadaki ilaçlarla yan yana')),
+                 ('__BARLEGEND__', p.get('barlegend', 'Bilinen ilaç (kıyas)')),
                  ('__DATA__', json.dumps(data, ensure_ascii=False))]:
         h = h.replace(k, v)
     return h
