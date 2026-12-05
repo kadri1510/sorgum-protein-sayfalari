@@ -207,6 +207,7 @@ footer b{color:#fff;display:block;font:700 14px/1.4 Outfit;margin-bottom:4px}
           <p class="note">__ADMENOTE__</p>
         </div>
       </div>
+      __MARKET__
       <p class="note">__CAVEAT__</p>
     </div>
   </div>
@@ -640,6 +641,46 @@ PAGES['akr1b1'] = dict(
         dict(name='2′-hidroksidaidzein', sub='sorgum · 4. sıra', v=-11.35),
         dict(name='Avenantramid C', sub='sorgum · 5. sıra', v=-11.09),
     ],
+    market="""
+      <div class="rgrid">
+        <div class="card">
+          <h3>Bu hedefte piyasada ne var?</h3>
+          <p class="sub">Bu bölüm literatür bilgisidir; yukarıdaki docking skorlarıyla ilgisi yoktur.
+            Buradaki hiçbir sayı bizim taramamızdan gelmiyor.</p>
+          <ul class="simple">
+            <li><span class="n">1</span><span><strong>Onaylı tek ilaç: epalrestat.</strong>
+              <span>Japonya’da diyabete bağlı sinir hasarı için kullanılıyor; Hindistan, Çin ve
+              Bangladeş’te de satılıyor. Dünya genelinde onaylanmış başka bir aldoz redüktaz
+              inhibitörü yok. Kanser için onaylı değil.</span></span></li>
+            <li><span class="n">2</span><span><strong>Sorbinil: ağır alerjik reaksiyonlar yüzünden bırakıldı.</strong>
+              <span>Döküntü, ateş, lenf bezi şişmesi ve kan hücrelerinde düşüş görüldü. Bir çalışmada
+              ilaç alanların %7,4’ünde bu reaksiyon çıktı, plasebo grubunda %1.</span></span></li>
+            <li><span class="n">3</span><span><strong>Tolrestat: 1996’da piyasadan çekildi.</strong>
+              <span>Birkaç ülkede onaylanmıştı, ölümcül karaciğer hasarı bildirimleri üzerine
+              dünya genelinde geri çekildi.</span></span></li>
+            <li><span class="n">4</span><span><strong>Diğerleri de yarı yolda kaldı.</strong>
+              <span>Zenarestat böbrek değerleri yükseldiği için durduruldu, ponalrestat ise sinir
+              dokusuna ulaşamadığı için işe yaramadı. Fidarestat ve ranirestat klinik çalışmalara
+              girdi ama yaygın onay alamadı.</span></span></li>
+            <li><span class="n">5</span><span><strong>Kanser tarafı henüz hücre ve fare aşamasında.</strong>
+              <span>AKR1B1 meme, akciğer, mide, karaciğer ve kalın bağırsak tümörlerinde fazla
+              üretiliyor ve tümörün yayılmasıyla (EMT) ve ilaç direnciyle ilişkilendiriliyor.
+              Epalrestat hücre ve fare deneylerinde göç ve metastazı azalttı; fidarestat ve sorbinil
+              kolon kanseri modellerinde karaciğer metastazını düşürdü. Ama kanser için yapılmış
+              bir insan denemesi yok.</span></span></li>
+            <li><span class="n">6</span><span><strong>Bizim için anlamı.</strong>
+              <span>Bu hedefte sorun molekül bulmak değil, <em>güvenli</em> molekül bulmak: piyasadan
+              düşen ilaçların hepsi etkisizlikten değil yan etkiden düştü. Doğal kaynaklı ve ilaç
+              benzerliği kurallarına uyan bileşikler tam bu yüzden ilgi çekiyor.</span></span></li>
+          </ul>
+          <p class="note">Kaynaklar:
+            <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8406996/" target="_blank" rel="noopener">Cochrane derlemesi, diyabetik polinöropatide aldoz redüktaz inhibitörleri</a> ·
+            <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12561562/" target="_blank" rel="noopener">AKR1B1 ve EMT derlemesi (2025)</a> ·
+            <a href="https://en.wikipedia.org/wiki/Epalrestat" target="_blank" rel="noopener">Epalrestat</a>.
+            Bu bölümdeki bilgiler yayımlanmış literatürden derlendi, proje verisi değildir.</p>
+        </div>
+      </div>
+    """,
     nodrugbar=True,
     drugnote='Bu hedef için piyasadaki AKR1B1 ilaçları (epalrestat, sorbinil gibi) henüz aynı koşullarda '
              'taranmadı; o yüzden grafikte ilaç çubuğu yok, sadece sorgum bileşiklerinin kendi skorları var.',
@@ -709,6 +750,7 @@ def build(tag, urls):
                  ('__NTOTAL__', p['ntotal']), ('__RANGE__', p['rng']), ('__CHIPS__', p['chips']),
                  ('__CONTACTNOTE__', p['contactnote']), ('__TOPROWS__', p['toprows']),
                  ('__CAVEAT__', p['caveat']), ('__NAV__', nav),
+                 ('__MARKET__', p.get('market', '')),
                  ('__ADME__', admerows(p['adme'])),
                  ('__ADMENOTE__', p.get('admenote', ADMENOTE_DEFAULT)),
                  ('__SCORETAG__', p.get('scoretag', 'Glide SP · gerçek sonuçlar')),
