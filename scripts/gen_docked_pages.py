@@ -585,7 +585,7 @@ PAGES['ca12'] = dict(
          'projenin “çift hedefli ilaç” fikrini destekleyen kısım.'),
         ('En iyi skoru alan molekül çok büyük.', 'LN-22’nin molekül ağırlığı 744 Da ve 26 dönebilen bağı '
          'var; Lipinski’nin iki kuralını birden çiğniyor. Yani iyi bağlansa da ağızdan alınacak bir ilaç '
-         'profiline uymuyor. Onun hemen ardındaki küçük doğal bileşikler bu açıdan daha umut verici.'),
+         'profiline uymuyor. Onun hemen ardındaki küçük bileşikler bu açıdan daha umut verici.'),
     ]),
     ntotal='367',
     rng='367 bileşik -10,16 ile +0,93 kkal/mol arasında skor verdi. 84 tanesi -8’den iyi, 10 tanesi -9’dan iyi.',
@@ -598,7 +598,7 @@ PAGES['ca12'] = dict(
     toprows=rows([('LN-22', -10.16), ('5-amino-fosforibozil-imidazol-4-karboksilat', -9.34),
                   ('(S)-2,3,4,5-tetrahidrodipikolinat', -9.32), ('2-süksinilbenzoat', -9.28),
                   ('ADP-5-etil-4-metiltiyazol-2-karboksilat', -9.23), ('Pimeloil-KoA', -9.18)]),
-    admenote='Dikkat: bu hedefin en iyi skorunu alan LN-22, Lipinski’nin iki kuralını birden çiğniyor (744 Da ağırlık, 26 dönebilen bağ). Yani iyi bağlansa da ağızdan alınan bir ilaç olmaya uygun değil; listedeki küçük doğal bileşikler bu açıdan daha umut verici. Değerler bileşiklerin yapısından RDKit ile hesaplandı.',
+    admenote='Dikkat: bu hedefin en iyi skorunu alan LN-22, Lipinski’nin iki kuralını birden çiğniyor (744 Da ağırlık, 26 dönebilen bağ). Yani iyi bağlansa da ağızdan alınan bir ilaç olmaya uygun değil; listedeki küçük bileşikler bu açıdan daha umut verici. Değerler bileşiklerin yapısından RDKit ile hesaplandı.',
     adme=[
         ('LN-22', dict(mw=744.7, logp=-6.67, tpsa=338.0, ihlal=2)),
         ('5-amino-fosforibozil-imidazol-4-karboksilat', dict(mw=336.2, logp=-4.71, tpsa=206.1, ihlal=1)),
