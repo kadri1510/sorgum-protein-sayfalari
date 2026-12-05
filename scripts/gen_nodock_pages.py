@@ -21,7 +21,7 @@ NEW_RESULTS = '''    <div id="results" hidden>
           <p class="note">__BARNOTE__</p>
         </div>
         <div class="card">
-          <h3>Bu ne demek? Üç cümlede</h3>
+          <h3>Bu ne demek? Dört başlıkta</h3>
           <p class="sub">Akademik terim yok.</p>
           <ul class="simple">__SIMPLE__</ul>
         </div>

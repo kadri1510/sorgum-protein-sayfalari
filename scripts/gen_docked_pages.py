@@ -172,7 +172,7 @@ footer b{color:#fff;display:block;font:700 14px/1.4 Outfit;margin-bottom:4px}
           <p class="note">__DRUGNOTE__</p>
         </div>
         <div class="card">
-          <h3>Bu ne demek? Üç cümlede</h3>
+          <h3>Bu ne demek? __SIMPLECOUNT__ başlıkta</h3>
           <p class="sub">Akademik terim yok, kapı kilidi benzetmesi var.</p>
           <ul class="simple">__SIMPLE__</ul>
         </div>
@@ -421,6 +421,9 @@ def facts(items):
     return ''.join('<div class="fact"><dt>%s</dt><dd>%s<span>%s</span></dd></div>' % i for i in items)
 
 
+SAYI = {2: 'İki', 3: 'Üç', 4: 'Dört', 5: 'Beş', 6: 'Altı', 7: 'Yedi'}
+
+
 def simple(items):
     return ''.join('<li><span class="n">%d</span><span><strong>%s</strong><span>%s</span></span></li>'
                    % (i + 1, a, b) for i, (a, b) in enumerate(items))
@@ -583,10 +586,7 @@ PAGES['ca12'] = dict(
         ('En iyi skor -10,16.', 'Bu, CA II’de bulduğumuz en iyi değerden de güçlü bir bağlanma tahmini.'),
         ('Aynı molekül iki hedefte de iyi.', '(S)-tetrahidrodipikolinat hem CA II hem CA XII’de ilk üçte: '
          'projenin “çift hedefli ilaç” fikrini destekleyen kısım.'),
-        ('LN-22 bir isim değil, kod.', 'HPLC sonuçları listeye elle girilirken hızlıca verilmiş geçici bir çalışma etiketi; anlamlı bir kısaltma değil. Bileşiğin kimliği listedeki SMILES yapısıyla tanımlı: bir furan halkası, bir fenol eteri ve üç amid bağıyla birbirine bağlanmış glutamat benzeri birimler taşıyan büyük bir molekül.'),
-        ('En iyi skoru alan molekül çok büyük.', 'LN-22’nin molekül ağırlığı 744 Da ve 26 dönebilen bağı '
-         'var; Lipinski’nin iki kuralını birden çiğniyor. Yani iyi bağlansa da ağızdan alınacak bir ilaç '
-         'profiline uymuyor. Onun hemen ardındaki küçük bileşikler bu açıdan daha umut verici.'),
+        ('LN-22 bir isim değil, kod.', 'HPLC sonuçları listeye elle girilirken hızlıca verilmiş geçici bir çalışma etiketi; bileşiğin kimliği listedeki SMILES yapısıyla tanımlı. Büyük bir molekül: 744 Da, 26 dönebilen bağ, iki Lipinski ihlali. Yani iyi bağlansa da ağızdan alınacak ilaç profiline uymuyor; hemen ardındaki küçük bileşikler bu açıdan daha umut verici.'),
     ]),
     ntotal='367',
     rng='367 bileşik -10,16 ile +0,93 kkal/mol arasında skor verdi. 84 tanesi -8’den iyi, 10 tanesi -9’dan iyi.',
@@ -692,11 +692,7 @@ PAGES['akr1b1'] = dict(
         ('Skorlar bu hedefte çok yüksek çıktı.', 'En iyi bileşik -11,63 aldı; 27 bileşik -10’dan, '
          '54 bileşik -9’dan iyi skor verdi. Bu, sorgum kütüphanesinin bu enzime genel olarak iyi '
          'tutunduğunu gösteriyor.'),
-        ('Kazananlar aynı aileden.', 'İlk sıralardaki moleküllerin neredeyse hepsi izoflavon ve pterokarpan '
-         'türü bitkisel bileşikler. Bu, tesadüfi bir isabet değil, bir kalıp olduğunu gösteriyor.'),
-        ('Doğru cebe oturuyorlar.', 'Moleküller enzimin "özgüllük cebi" denen bölgesine giriyor: Trp111, '
-         'Phe122, Leu300, Cys303 ve Tyr309 ile temas ediyorlar. Bu bölge, AKR1B1 ilaçlarının seçici '
-         'olmasını sağlayan yer.'),
+        ('Kazananlar aynı aileden ve aynı cebe oturuyor.', 'İlk sıralardaki moleküllerin neredeyse hepsi izoflavon ve pterokarpan türü bitkisel bileşikler; hepsi enzimin “özgüllük cebi” denen bölgesine giriyor (Trp111, Phe122, Leu300, Cys303, Tyr309). Bu, tesadüfi bir isabet değil, bir kalıp olduğunu gösteriyor.'),
         ('Ama bu hâlâ bilgisayar aşaması.', 'Sıradaki adım laboratuvarda enzim inhibisyon testi (IC50) '
          've hücre deneyleriyle doğrulamak.'),
     ]),
@@ -749,6 +745,7 @@ def build(tag, urls):
     for k, v in [('__TITLE__', p['title']), ('__BADGE__', p['badge']), ('__PDB__', p['pdb']),
                  ('__H1__', p['h1']), ('__SUB__', p['sub']), ('__LEDE__', p['lede']),
                  ('__FACTS__', p['facts']), ('__DRUGNOTE__', p['drugnote']), ('__SIMPLE__', p['simple']),
+                 ('__SIMPLECOUNT__', SAYI.get(p['simple'].count('<li>'), str(p['simple'].count('<li>')))),
                  ('__NTOTAL__', p['ntotal']), ('__RANGE__', p['rng']), ('__CHIPS__', p['chips']),
                  ('__CONTACTNOTE__', p['contactnote']), ('__TOPROWS__', p['toprows']),
                  ('__CAVEAT__', p['caveat']), ('__NAV__', nav),
