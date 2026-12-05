@@ -563,7 +563,7 @@ PAGES['ca12'] = dict(
     facts=facts([
         ('Hedef tahmininde sıklık', '%30,2', 'SwissTargetPrediction’da 3. sırada çıkan hedef'),
         ('En iyi docking skoru', '-10,16', 'kkal/mol · LN-22 (kütüphanenin LN serisinden)'),
-        ('En iyi doğal bileşik', '-9,34', '5-amino-1-(5-fosfo-D-ribozil)imidazol-4-karboksilat'),
+        ('İkinci en iyi skor', '-9,34', '5-amino-1-(5-fosfo-D-ribozil)imidazol-4-karboksilat'),
     ]),
     ligs=[('ca12_lig_top.pdb', '1. LN-22'),
           ('ca12_lig_k.pdb', '2. Fosforibozil-imidazol karboksilat')],
