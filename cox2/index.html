@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COX-2 · Sorgum docking</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: gururlu ama sade; jurinin 60 saniyesine saygi duyan bir saha karti.
+   IDEA: sorgum tarlasindan laboratuvara uzanan bir tohum karti; proteinin kimlik karti.
+   PICTURE: canli 3B protein gorunumu sayfanin resmi; basligin hemen altinda, buyuk.
+   COLOUR: koyu yaprak zemini, sorgum tanesi kiremidi, tane kremi, filiz yesili vurgu.
+   TYPE: Outfit baslik, Inter metin; dort boy. LAYOUT: baslik > 3B > buton > sonuclar. */
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#f4f0e4,#111a12);
+  --ink:light-dark(#1b2318,#eef2e6);
+  --soft:light-dark(#5e6a53,#a8b59c);
+  --card:light-dark(#fffdf6,#18231a);
+  --line:light-dark(#ddd6c2,#2b3a2d);
+  --brick:light-dark(#bb3f22,#e8613c);
+  --sprout:light-dark(#4d7c2a,#a8d84a);
+  --grain:light-dark(#f4f0e4,#1d2a1e);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:Outfit,Inter,sans-serif;font-weight:700;text-wrap:balance}
+.band{padding:clamp(22px,3.4vw,46px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+header.band{background:light-dark(#1b2318,#0b120c);color:#eef2e6;
+  background-image:radial-gradient(120% 90% at 85% -10%,rgba(232,97,60,.35),transparent 60%)}
+header .eyebrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 10px}
+.tag{font:600 12.5px/1 Inter;letter-spacing:.02em;padding:7px 11px;border-radius:999px;
+  background:rgba(238,242,230,.12);color:#eef2e6;white-space:nowrap}
+.tag.hot{background:var(--brick);color:#fff}
+h1{font-size:clamp(30px,5.2vw,50px);line-height:1.04;margin:0 0 6px;color:#fff}
+h1 small{display:block;font:500 clamp(15px,2.2vw,20px)/1.3 Outfit;color:#c9d6bd;margin-top:8px}
+.lede{max-width:62ch;color:#d6dfcb;margin:14px 0 0;font-size:clamp(15px,1.7vw,17.5px)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(16px,2.4vw,34px);
+  align-items:stretch;margin-top:clamp(18px,2.6vw,30px)}
+.viewbox{position:relative;border-radius:18px;overflow:hidden;background:#0a110b;
+  border:1px solid rgba(238,242,230,.16);min-height:360px}
+#view{position:absolute;inset:0}
+.vhint{position:absolute;left:12px;bottom:10px;z-index:3;font:500 12px/1.4 Inter;color:#cfdcc3;
+  background:rgba(10,17,11,.66);padding:6px 10px;border-radius:8px;pointer-events:none}
+.vload{position:absolute;inset:0;display:grid;place-items:center;z-index:4;color:#cfdcc3;
+  font:500 13px/1.5 Inter;text-align:center;padding:16px;background:#0a110b}
+.vload b{display:block;font:700 17px/1.3 Outfit;color:#fff;margin-bottom:6px}
+.bar{height:5px;width:190px;max-width:60vw;background:rgba(238,242,230,.18);border-radius:99px;margin:12px auto 0;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--sprout);transition:width .2s}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button{font:600 14px/1 Inter;cursor:pointer;border-radius:11px;border:1px solid var(--line);
+  background:var(--card);color:var(--ink);padding:12px 14px;min-height:44px}
+header button{background:rgba(238,242,230,.1);border-color:rgba(238,242,230,.28);color:#eef2e6}
+header button[aria-pressed=true]{background:#eef2e6;color:#18231a;border-color:#eef2e6}
+button:focus-visible{outline:3px solid var(--sprout);outline-offset:2px}
+.facts{display:grid;gap:10px;align-content:start}
+.fact{background:rgba(238,242,230,.07);border:1px solid rgba(238,242,230,.14);border-radius:14px;padding:14px 16px}
+.fact dt{font:600 12.5px/1 Inter;letter-spacing:.03em;text-transform:uppercase;color:#a9b89c;margin:0 0 6px}
+.fact dd{margin:0;font:700 clamp(20px,2.6vw,27px)/1.15 Outfit;color:#fff}
+.fact dd span{font:500 14px/1.4 Inter;color:#c9d6bd;display:block;margin-top:5px}
+/* docking button */
+.dockband{background:var(--grain);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.dockbtn{display:flex;align-items:center;gap:16px;width:100%;text-align:left;padding:20px 22px;
+  border-radius:20px;border:0;background:linear-gradient(100deg,var(--brick),light-dark(#8f2f17,#c2451f));
+  color:#fff;box-shadow:0 10px 26px light-dark(rgba(187,63,34,.28),rgba(0,0,0,.45))}
+.dockbtn:hover{filter:brightness(1.06)}
+.dockbtn .ic{flex:none;width:46px;height:46px;border-radius:13px;background:rgba(255,255,255,.17);
+  display:grid;place-items:center}
+.dockbtn .ic svg{width:26px;height:26px;display:block}
+.dockbtn b{display:block;font:700 clamp(19px,2.6vw,25px)/1.15 Outfit}
+.dockbtn em{font-style:normal;display:block;font:500 14px/1.4 Inter;color:#ffe4da;margin-top:4px}
+.dockbtn .chev{margin-left:auto;font:700 22px/1 Outfit;transition:transform .25s}
+.dockbtn[aria-expanded=true] .chev{transform:rotate(90deg)}
+#results[hidden]{display:none}
+.rgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(16px,2.4vw,30px);margin-top:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2vw,22px)}
+.card h3{font-size:19px;margin:0 0 4px}
+.card .sub{color:var(--soft);font-size:14px;margin:0 0 16px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 54px;gap:10px;align-items:center;margin-bottom:11px}
+.row .nm{font-size:14.5px;font-weight:500;overflow-wrap:anywhere}
+.row .nm i{font-style:normal;display:block;font-size:12.5px;color:var(--soft);margin-top:2px}
+.meter{grid-column:1/-1;height:12px;border-radius:99px;background:light-dark(#e7e1cf,#223024);overflow:hidden}
+.meter i{display:block;height:100%;border-radius:99px;background:var(--sprout)}
+.row.drug .meter i{background:light-dark(#8a8f80,#6e7a66)}
+.row .sc{text-align:right;font:700 15px/1 Outfit;font-variant-numeric:tabular-nums;white-space:nowrap}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--soft);margin-top:4px}
+.legend b{display:inline-block;width:11px;height:11px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+.simple{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.simple li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:start}
+.simple .n{width:30px;height:30px;border-radius:9px;background:var(--brick);color:#fff;
+  display:grid;place-items:center;font:700 14px/1 Outfit}
+.simple strong{display:block;font-size:15.5px}
+.simple span{color:var(--soft);font-size:14.5px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px}
+.chip{font:600 12.5px/1 Inter;padding:7px 10px;border-radius:9px;background:light-dark(#eceadb,#223024);
+  border:1px solid var(--line);white-space:nowrap}
+.chip.key{background:var(--brick);color:#fff;border-color:transparent}
+.fig{position:relative;min-height:190px;margin-top:6px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}
+th{font:600 12.5px/1.3 Inter;letter-spacing:.03em;text-transform:uppercase;color:var(--soft)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.note{font-size:13.5px;color:var(--soft);margin-top:14px}
+footer{background:light-dark(#1b2318,#0b120c);color:#c9d6bd;font-size:14px}
+footer a{color:#eef2e6}
+footer .wrap{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+footer b{color:#fff;display:block;font:700 14px/1.4 Outfit;margin-bottom:4px}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.nav a{font:600 13.5px/1 Inter;text-decoration:none;padding:11px 13px;border-radius:10px;
+  background:rgba(238,242,230,.1);border:1px solid rgba(238,242,230,.22);color:#eef2e6}
+@media(max-width:860px){.hero,.rgrid{grid-template-columns:minmax(0,1fr)}.viewbox{min-height:320px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <p class="eyebrow">
+      <span class="tag hot">İltihap → kanser bağlantısı</span>
+      <span class="tag">PDB 5KIR</span>
+      <span class="tag">Glide SP · gerçek sonuçlar</span>
+    </p>
+    <h1>COX-2<small>Siklooksijenaz-2 · iltihap enzimi · sorgum kütüphanesinin 2. hedefi</small></h1>
+    <p class="lede">COX-2, vücutta iltihap sinyali üreten enzim. Kalın bağırsak, meme ve mide tümörlerinin çoğunda fazla miktarda üretilir: sürekli iltihap, hücrelerin kontrolsüz çoğalmasını ve tümörün kendine damar çekmesini kolaylaştırır. Bu yüzden COX-2’yi seçici olarak bloke eden moleküller hem ağrı kesici hem de kanser önleyici aday olarak araştırılıyor.</p>
+    <div class="hero">
+      <div>
+        <div class="viewbox">
+          <div id="view"></div>
+          <div class="vload" id="vload"><div><b>3B yapı yükleniyor</b>Birkaç saniye sürebilir
+            <div class="bar"><i id="vbar"></i></div></div></div>
+          <p class="vhint" id="vhint">Parmağınla/fareyle döndür · iki parmakla yakınlaş</p>
+        </div>
+        <div class="ctrls">
+          <button id="bspin" aria-pressed="true">Döndürmeyi durdur</button>
+          <button id="bsurf" aria-pressed="false">Yüzeyi göster</button>
+          <button id="bzoom">Bağlanma cebine git</button>
+          <button id="breset">Baştan göster</button>
+        </div>
+        <div class="ctrls" id="ligpick"></div>
+      </div>
+      <dl class="facts"><div class="fact"><dt>En iyi docking skoru</dt><dd>-9,63<span>kkal/mol · Scopolin (sorgum bileşiği)</span></dd></div><div class="fact"><dt>Kıyas: Celebrex</dt><dd>-9,5<span>Piyasadaki seçici COX-2 inhibitörü ilaç</span></dd></div><div class="fact"><dt>Resveratrol da ilk üçte</dt><dd>-9,11<span>Sorgumda bulunan ünlü antioksidan, 3. sırada</span></dd></div></dl>
+    </div>
+  </div>
+</header>
+
+<section class="band dockband">
+  <div class="wrap">
+    <button class="dockbtn" id="dockbtn" aria-expanded="false" aria-controls="results">
+      <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="2" stroke-linecap="round"><circle cx="8" cy="8" r="3.2"/><circle cx="17" cy="15" r="3.2"/>
+        <path d="M10.6 9.8 14.4 13.2"/><path d="M8 2.6V4.8M2.6 8h2.2M17 19.2V21"/></svg></span>
+      <span><b>DOCKING SONUÇLARI</b><em>Bu molekül proteine ne kadar iyi tutunuyor? Bas, sade anlatımla gör.</em></span>
+      <span class="chev" aria-hidden="true">›</span>
+    </button>
+
+    <div id="results" hidden>
+      <div class="rgrid">
+        <div class="card">
+          <h3>Sorgum bileşikleri, piyasadaki ilaçlarla yan yana</h3>
+          <p class="sub">Çubuk ne kadar uzunsa bağlanma o kadar güçlü. Birim: kkal/mol (eksi değer iyidir).</p>
+          <div id="bars"></div>
+          <p class="legend"><span><b style="background:var(--sprout)"></b>Sorgum bileşiği</span>
+            <span><b style="background:light-dark(#8a8f80,#6e7a66)"></b>Bilinen ilaç (kıyas)</span></p>
+          <p class="note">İlaç skorları sunumdaki kıyas tablosundan; sorgum skorları bu projenin Glide SP çıktısından.</p>
+        </div>
+        <div class="card">
+          <h3>Bu ne demek? Üç cümlede</h3>
+          <p class="sub">Akademik terim yok, kapı kilidi benzetmesi var.</p>
+          <ul class="simple"><li><span class="n">1</span><span><strong>COX-2 iltihap fabrikası.</strong><span>Fabrikanın içinde dar bir tünel var; ilaçlar bu tüneli tıkayarak iltihap üretimini durduruyor.</span></span></li><li><span class="n">2</span><span><strong>Sorgumun scopolini tüneli Celebrex kadar iyi tıkıyor.</strong><span>-9,63’e karşı -9,5: bir bitki bileşiği, reçeteli bir COX-2 ilacıyla aynı seviyede skor aldı.</span></span></li><li><span class="n">3</span><span><strong>Tutunma noktaları da ilaçlarınkiyle aynı.</strong><span>Ser516, Tyr341, Trp373, Arg499 ve Met508 gibi tünelin kendi amino asitlerine yapışıyor; yani rastgele bir yere değil, doğru cebe oturuyor.</span></span></li><li><span class="n">4</span><span><strong>Resveratrol bonus.</strong><span>Sorgumda doğal bulunan resveratrol da ilk üçte çıktı; bu, bitkinin tek bir moleküle değil, birden çok etkili bileşiğe sahip olduğunu gösteriyor.</span></span></li></ul>
+        </div>
+      </div>
+
+      <div class="rgrid">
+        <div class="card">
+          <h3>326 bileşiğin tamamı nasıl dağıldı?</h3>
+          <p class="sub">Her çubuk, o aralıkta skor alan bileşik sayısı. Sol taraf = güçlü bağlanma.</p>
+          <div class="fig"><svg id="hist" role="img" aria-label="Docking skoru dağılımı"></svg></div>
+          <p class="note">326 bileşik -9,63 ile -0,81 kkal/mol arasında skor verdi. 22 tanesi -8’den iyi, 5 tanesi -9’dan iyi.</p>
+        </div>
+        <div class="card">
+          <h3>Molekül proteine nereden tutunuyor?</h3>
+          <p class="sub">Cebi saran amino asitler (4 Å içindekiler, kendi poz dosyalarından ölçüldü).</p>
+          <div class="chips"><span class="chip key">Ser516 2,6 Å</span><span class="chip key">Met508 2,6 Å</span><span class="chip">Leu338</span><span class="chip">Phe504</span><span class="chip">His75</span><span class="chip key">Tyr371</span><span class="chip">Gln178</span><span class="chip">Ser339</span><span class="chip key">Tyr341</span><span class="chip key">Trp373</span><span class="chip key">Arg499</span><span class="chip">Ile503</span><span class="chip">Val509</span><span class="chip">Ala513</span><span class="chip">Val335</span></div>
+          <p class="note">Kırmızı etiketler COX-2’nin kanalındaki kritik amino asitler. Seçici COX-2 ilaçları da buradaki yan cebi kullanır.</p>
+          <h3 style="margin-top:20px">En iyi 6 sorgum bileşiği</h3>
+          <table><thead><tr><th>Bileşik</th><th style="text-align:right">Skor</th></tr></thead>
+            <tbody><tr><td>Scopolin</td><td class="n">-9.63</td></tr><tr><td>(S)-N-metilkoklaurin</td><td class="n">-9.16</td></tr><tr><td>trans-Resveratrol</td><td class="n">-9.11</td></tr><tr><td>(S)-Koklaurin</td><td class="n">-9.10</td></tr><tr><td>ent-Kaurenol</td><td class="n">-9.00</td></tr><tr><td>(6aR,11aR)-3,9-dihidroksipterokarpan</td><td class="n">-8.77</td></tr></tbody></table>
+        </div>
+      </div>
+      <p class="note">Not: Skorlar ve 3B pozlar projenin kendi COX2 Glide SP dosyasından okundu. Sunumda bu hedef için 317 bileşik yazıyor; sonuç dosyasında skor almış 326 bileşik var, sayfada dosyadaki sayı kullanıldı.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <div><b>Nasıl yapıldı</b>425 sorgum bileşiği SMILES olarak toplandı, LigPrep ile 3B hazırlandı,
+      PAINS filtresiyle 38 reaktif bileşik atıldı, Tanimoto benzerliğine göre en çeşitli 50 molekül seçildi.
+      SwissTargetPrediction ile hedef tahmini yapıldı, en sık çıkan hedeflere Glide SP ile docking uygulandı.</div>
+    <div><b>Yapı ve veri</b>Protein: PDB 5KIR (Schrödinger Protein Preparation ile hazırlanmış hali).
+      Skorlar ve 3B pozlar bu projenin kendi Glide SP çıktılarından alındı.</div>
+    <div><b>Diğer hedefler</b>
+      <div class="nav"><a href="../caii/">Karbonik anhidraz II</a><a href="../ca12/">Karbonik anhidraz XII</a><a href="../akr1b1/">AKR1B1</a><a href="../esr2/">Östrojen reseptörü β</a><a href="../ca9/">Karbonik anhidraz IX</a></div></div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/3Dmol/2.4.2/3Dmol-min.js"></script>
+<script>
+{
+const DATA = {"prot": "cox2_prot.pdb", "cofactors": ["COH", "HEM"], "ligs": [{"file": "cox2_lig_top.pdb", "label": "1. Scopolin"}, {"file": "cox2_lig_k.pdb", "label": "2. (S)-N-metilkoklaurin"}, {"file": "cox2_lig_resv.pdb", "label": "3. trans-Resveratrol"}], "bars": [{"name": "Scopolin", "sub": "sorgum · 1. sıra", "v": -9.628}, {"name": "Celebrex (selekoksib)", "sub": "ilaç · seçici COX-2 inhibitörü", "v": -9.5, "drug": true}, {"name": "(S)-N-metilkoklaurin", "sub": "sorgum · 2. sıra", "v": -9.16}, {"name": "trans-Resveratrol", "sub": "sorgum · 3. sıra", "v": -9.108}, {"name": "Vioxx (rofekoksib)", "sub": "ilaç · kıyas", "v": -9.1, "drug": true}, {"name": "ent-Kaurenol", "sub": "sorgum · 5. sıra", "v": -9.0}, {"name": "Voltaren / Dikloron", "sub": "ilaç · diklofenak", "v": -7.8, "drug": true}], "bins": [[-10, -9, 4], [-9, -8, 18], [-8, -7, 47], [-7, -6, 79], [-6, -5, 87], [-5, -4, 50], [-4, -3, 26], [-3, -2, 12], [-2, -1, 2], [-1, 0, 1]]};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- bars ---------- */
+const barsEl = document.getElementById('bars');
+const all = DATA.bars;
+const worst = Math.max(...all.map(b => Math.abs(b.v)));
+barsEl.innerHTML = all.map(b => `<div class="row${b.drug ? ' drug' : ''}">
+  <div class="nm">${esc(b.name)}${b.sub ? `<i>${esc(b.sub)}</i>` : ''}</div>
+  <div class="sc">${b.v.toFixed(2)}</div>
+  <div class="meter"><i style="width:${(Math.abs(b.v) / worst * 100).toFixed(1)}%"></i></div></div>`).join('');
+
+/* ---------- histogram ---------- */
+const svg = document.getElementById('hist');
+const bins = DATA.bins;
+const drawHist = () => {
+  const W = svg.clientWidth || 420, H = svg.clientHeight || 190;
+  if (!W) return;
+  const padL = 8, padR = 8, padB = 26, padT = 10;
+  const n = bins.length, maxv = Math.max(...bins.map(b => b[2]));
+  const bw = (W - padL - padR) / n;
+  const small = W < 420;
+  let s = '';
+  bins.forEach((b, i) => {
+    const h = maxv ? (H - padB - padT) * b[2] / maxv : 0;
+    const x = padL + i * bw, y = H - padB - h;
+    const strong = b[0] <= -8;
+    s += `<rect x="${(x + 2).toFixed(1)}" y="${y.toFixed(1)}" width="${Math.max(1, bw - 4).toFixed(1)}"
+      height="${Math.max(1, h).toFixed(1)}" rx="3" fill="${strong ? 'var(--sprout)' : 'var(--line)'}"></rect>`;
+    if (b[2] && h > 16) s += `<text x="${(x + bw / 2).toFixed(1)}" y="${(y + 13).toFixed(1)}" text-anchor="middle"
+      font-size="11" font-weight="600" fill="var(--ink)">${b[2]}</text>`;
+    if (!small || i % 2 === 0) s += `<text x="${(x + bw / 2).toFixed(1)}" y="${H - 9}" text-anchor="middle"
+      font-size="11" fill="var(--soft)">${b[0]}</text>`;
+  });
+  s += `<text x="${padL}" y="${H - 9}" font-size="0" fill="none"></text>`;
+  svg.innerHTML = s;
+};
+const ro = new ResizeObserver(drawHist); ro.observe(svg);
+
+/* ---------- docking button ---------- */
+const btn = document.getElementById('dockbtn'), res = document.getElementById('results');
+btn.addEventListener('click', () => {
+  const open = btn.getAttribute('aria-expanded') === 'true';
+  btn.setAttribute('aria-expanded', String(!open));
+  res.hidden = open;
+  if (!open) { drawHist(); res.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+});
+
+/* ---------- 3D ---------- */
+const load = document.getElementById('vload'), barI = document.getElementById('vbar');
+let viewer = null, spin = true, surf = null, ligModel = null, current = DATA.ligs[0];
+
+const getText = async (url) => {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(url + ' ' + r.status);
+  const total = +r.headers.get('content-length') || 0;
+  if (!r.body) return r.text();
+  const rd = r.body.getReader(); const parts = []; let got = 0;
+  for (;;) {
+    const { done, value } = await rd.read();
+    if (done) break;
+    parts.push(value); got += value.length;
+    barI.style.width = (total ? Math.min(100, got / total * 100) : Math.min(95, got / 250000 * 100)) + '%';
+  }
+  return new TextDecoder().decode(await new Blob(parts).arrayBuffer());
+};
+
+const styleProtein = () => {
+  viewer.setStyle({}, {});
+  viewer.setStyle({ hetflag: false }, { cartoon: { colorscheme: 'ssPyMol', thickness: 0.5, arrows: true } });
+  viewer.setStyle({ resn: DATA.cofactors }, { stick: { radius: 0.14, colorscheme: 'yellowCarbon' } });
+  viewer.setStyle({ resn: 'ZN' }, { sphere: { radius: 0.9, color: '#9aa7b2' } });
+};
+const styleLig = () => {
+  if (!ligModel) return;
+  ligModel.setStyle({}, { stick: { radius: 0.21, colorscheme: 'orangeCarbon' },
+    sphere: { radius: 0.34, colorscheme: 'orangeCarbon' } });
+};
+const focusPocket = () => {
+  if (!ligModel) return;
+  viewer.zoomTo({ model: ligModel });
+  viewer.zoom(0.45);
+  viewer.render();
+};
+
+const setLig = async (lg) => {
+  current = lg;
+  const txt = await getText(lg.file);
+  if (ligModel) viewer.removeModel(ligModel);
+  ligModel = viewer.addModel(txt, 'pdb');
+  styleLig();
+  document.querySelectorAll('#ligpick button').forEach(b =>
+    b.setAttribute('aria-pressed', String(b.dataset.f === lg.file)));
+  focusPocket();
+};
+
+const boot = async () => {
+  try {
+    if (!window.$3Dmol) throw new Error('3Dmol yok');
+    const txt = await getText(DATA.prot);
+    viewer = $3Dmol.createViewer(document.getElementById('view'),
+      { backgroundColor: '#0a110b', antialias: true });
+    viewer.addModel(txt, 'pdb');
+    styleProtein();
+    const lt = await getText(current.file);
+    ligModel = viewer.addModel(lt, 'pdb');
+    styleLig();
+    viewer.zoomTo();
+    viewer.render();
+    viewer.spin('y', 0.4);
+    load.remove();
+    if (DATA.ligs.length > 1) {
+      document.getElementById('ligpick').innerHTML = DATA.ligs.map((l, i) =>
+        `<button data-f="${esc(l.file)}" aria-pressed="${i === 0}">${esc(l.label)}</button>`).join('');
+      document.querySelectorAll('#ligpick button').forEach(b => b.addEventListener('click', () => {
+        const lg = DATA.ligs.find(x => x.file === b.dataset.f);
+        if (lg) setLig(lg).catch(e => console.error(e));
+      }));
+    }
+  } catch (e) {
+    console.error(e);
+    load.innerHTML = '<div><b>3B görüntü açılamadı</b>Sayfayı yenilemeyi dene.</div>';
+  }
+};
+
+document.getElementById('bspin').addEventListener('click', e => {
+  spin = !spin;
+  viewer && viewer.spin(spin ? 'y' : false, 0.4);
+  e.currentTarget.textContent = spin ? 'Döndürmeyi durdur' : 'Döndürmeyi başlat';
+  e.currentTarget.setAttribute('aria-pressed', String(spin));
+});
+document.getElementById('bsurf').addEventListener('click', e => {
+  if (!viewer) return;
+  if (surf !== null) { viewer.removeAllSurfaces(); surf = null; e.currentTarget.textContent = 'Yüzeyi göster'; }
+  else {
+    viewer.addSurface($3Dmol.SurfaceType.VDW, { opacity: 0.72, color: '#7f8f6d' }, { hetflag: false });
+    surf = 1; e.currentTarget.textContent = 'Yüzeyi kaldır';
+  }
+  e.currentTarget.setAttribute('aria-pressed', String(surf !== null));
+  viewer.render();
+});
+document.getElementById('bzoom').addEventListener('click', focusPocket);
+document.getElementById('breset').addEventListener('click', () => {
+  if (!viewer) return; viewer.zoomTo(); viewer.render();
+});
+boot();
+}
+</script>
+</body>
+</html>

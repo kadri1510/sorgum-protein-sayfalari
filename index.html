@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sorghum bicolor · Hedef proteinler</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f0e4,#111a12);--ink:light-dark(#1b2318,#eef2e6);
+ --soft:light-dark(#5e6a53,#a8b59c);--card:light-dark(#fffdf6,#18231a);--line:light-dark(#ddd6c2,#2b3a2d);
+ --brick:light-dark(#bb3f22,#e8613c);--sprout:light-dark(#4d7c2a,#a8d84a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Outfit,sans-serif;font-weight:700;text-wrap:balance}
+header{background:light-dark(#1b2318,#0b120c);color:#eef2e6;padding:clamp(30px,5vw,64px) max(5vw,16px);
+ background-image:radial-gradient(120% 90% at 85% -10%,rgba(232,97,60,.35),transparent 60%)}
+.wrap{max-width:1100px;margin:0 auto}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:0;color:#fff}
+header p{max-width:62ch;color:#d6dfcb;font-size:clamp(15px,1.8vw,17.5px)}
+main{padding:clamp(24px,3.5vw,48px) max(5vw,16px)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.card{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);
+ border-radius:16px;padding:20px 22px}
+.card:hover{border-color:var(--brick)}
+.card h2{font-size:20px;margin:0 0 8px}
+.card p{margin:0 0 10px;color:var(--soft);font-size:14.5px}
+.card .tag{display:inline-block;font:600 12.5px/1 Inter;color:var(--ink);background:light-dark(#eceadb,#223024);
+ padding:7px 10px;border-radius:8px}
+.go{font:600 14px/1 Inter;color:var(--brick)}
+footer{padding:0 max(5vw,16px) 48px;color:var(--soft);font-size:13.5px}
+footer div{max-width:1100px;margin:0 auto}
+</style></head><body>
+<header><div class="wrap"><h1>Sorghum bicolor · hedef proteinler</h1>
+<p>Sorgum bitkisinden elde edilen bileşik kütüphanesinin kanserle ilişkili insan proteinlerine
+karşı taranması. Her kartta proteinin 3B yapısı ve sonuçların sade anlatımı var.</p></div></header>
+<main><div class="wrap"><div class="grid"><a class="card" href="caii/">
+      <h2>Karbonik anhidraz II</h2><p class="tag">Docking yapıldı · en iyi -9,84 kkal/mol</p><p>Tümörün asit dengesini kuran enzim ailesinin referans üyesi.</p><span class="go">3B yapıyı aç →</span></a><a class="card" href="cox2/">
+      <h2>COX-2</h2><p class="tag">Docking yapıldı · scopolin -9,63 kkal/mol</p><p>İltihap enzimi; tümörlerin çoğunda fazla üretilir.</p><span class="go">3B yapıyı aç →</span></a><a class="card" href="ca12/">
+      <h2>Karbonik anhidraz XII</h2><p class="tag">Docking yapıldı · en iyi -10,16 kkal/mol</p><p>Tümör hücrelerinin zarında bol bulunan izoform.</p><span class="go">3B yapıyı aç →</span></a><a class="card" href="ca9/">
+      <h2>Karbonik anhidraz IX</h2><p class="tag">Hedef tahmini · %28,6</p><p>Tümör hipoksisi enzimi; sağlıklı dokuda neredeyse yok.</p><span class="go">3B yapıyı aç →</span></a><a class="card" href="akr1b1/">
+      <h2>AKR1B1</h2><p class="tag">Hedef tahmini · %25,4</p><p>Aldoz redüktaz; şeker yolu enzimi, tümör ilerlemesiyle ilişkili.</p><span class="go">3B yapıyı aç →</span></a><a class="card" href="esr2/">
+      <h2>Östrojen reseptörü β</h2><p class="tag">Hedef tahmini · %20,6</p><p>Bitkisel flavonoidlerin bağlandığı hormon reseptörü.</p><span class="go">3B yapıyı aç →</span></a></div></div></main>
+<footer><div>425 bileşik · PAINS filtresi · Tanimoto ile 50 çeşitli molekül · SwissTargetPrediction ·
+Glide SP docking. Docking skorları projenin kendi çıktılarından alınmıştır;
+"hedef tahmini" yazan proteinlere docking henüz yapılmamıştır.</div></footer>
+</body></html>
