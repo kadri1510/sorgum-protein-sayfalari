@@ -126,7 +126,7 @@ footer b{color:#fff;display:block;font:700 14px/1.4 Outfit;margin-bottom:4px}
     <p class="eyebrow">
       <span class="tag hot">__BADGE__</span>
       <span class="tag">PDB __PDB__</span>
-      <span class="tag">Glide SP · gerçek sonuçlar</span>
+      <span class="tag">__SCORETAG__</span>
     </p>
     <h1>__H1__<small>__SUB__</small></h1>
     <p class="lede">__LEDE__</p>
@@ -553,10 +553,78 @@ PAGES['ca12'] = dict(
            'ayrıca anlatılmıyor; istersen sayfayı kaldırabiliriz.',
 )
 
-NAV_LABEL = {'caii': 'Karbonik anhidraz II', 'cox2': 'COX-2', 'ca12': 'Karbonik anhidraz XII'}
-EXTRA_NAV = [('AKR1B1', '../akr1b1/'),
-             ('Östrojen reseptörü β', '../esr2/'),
-             ('Karbonik anhidraz IX', '../ca9/')]
+# ---------------- AKR1B1 ----------------
+PAGES['akr1b1'] = dict(
+    title='AKR1B1 · Sorgum docking',
+    badge='Şeker yolu enzimi · tümör ilerlemesi',
+    pdb='8FH5',
+    scoretag='Ayrı tarama · gerçek sonuçlar',
+    h1='AKR1B1',
+    sub='Aldoz redüktaz · hedef tahmininde 6. sırada çıkan insan enzimi',
+    lede='AKR1B1 (aldoz redüktaz), hücredeki fazla şekeri sorbitole çeviren enzim. Diyabet '
+         'komplikasyonlarının klasik ilaç hedefi; son yıllarda kolon, meme ve akciğer '
+         'tümörlerinde de fazla üretildiği, iltihabı ve tümör büyümesini desteklediği gösterildi. '
+         'Bu hedef için sorgum kütüphanesi ayrı bir taramayla, 8FH5 numaralı insan yapısı '
+         'üzerinde denendi.',
+    facts=facts([
+        ('En iyi docking skoru', '-11,63', 'kkal/mol · 6aR,11aR-3,9-dihidroksipterokarpan'),
+        ('Referans inhibitör (XXQ)', '-10,77', '8FH5 yapısında enzime bağlı duran molekül'),
+        ('Referansı geçen bileşik', '7 tane', '408 bileşiğin 7’si referanstan daha iyi skor verdi'),
+    ]),
+    ligs=[('akr1b1_lig_top.pdb', '1. 6aR,11aR-3,9-dihidroksipterokarpan'),
+          ('akr1b1_lig_p2.pdb', '2. Pseudobaptigenin'),
+          ('akr1b1_lig_ref.pdb', 'Referans: XXQ')],
+    cofactors=['NAP'],
+    bars=[
+        dict(name='6aR,11aR-3,9-dihidroksipterokarpan', sub='sorgum · 1. sıra', v=-11.63),
+        dict(name='Pseudobaptigenin', sub='sorgum · 2. sıra', v=-11.62),
+        dict(name='2′-hidroksipseudobaptigenin', sub='sorgum · 3. sıra', v=-11.58),
+        dict(name='2′-hidroksidaidzein', sub='sorgum · 4. sıra', v=-11.35),
+        dict(name='Avenantramid C', sub='sorgum · 5. sıra', v=-11.09),
+        dict(name='XXQ (referans inhibitör)', sub='8FH5 yapısındaki bağlı molekül', v=-10.77, drug=True),
+    ],
+    drugnote='Referans XXQ, 8FH5 kristal yapısında enzime bağlı duran moleküldür; aynı taramada, aynı '
+             'koşullarda yeniden yerleştirilip kıyas çizgisi olarak kullanıldı.',
+    simple=simple([
+        ('Protein bir kilit, molekül anahtar.', 'Docking, bilgisayarda anahtarı kilide sokup ne kadar '
+         'oturduğunu ölçmek demek. Skor ne kadar eksiyse tutunma o kadar sıkı.'),
+        ('Sorgum bileşikleri referansı geçti.', 'Enzimin kendi yapısında bağlı duran referans molekül '
+         '-10,77 alırken, sorgumun en iyi yedi bileşiği bundan daha iyi skor verdi; ilki -11,63.'),
+        ('Kazananlar aynı aileden.', 'İlk sıralardaki moleküllerin neredeyse hepsi izoflavon ve pterokarpan '
+         'türü bitkisel bileşikler. Bu, tesadüfi bir isabet değil, bir kalıp olduğunu gösteriyor.'),
+        ('Doğru cebe oturuyorlar.', 'Moleküller enzimin "özgüllük cebi" denen bölgesine giriyor: Trp111, '
+         'Phe122, Leu300, Cys303 ve Tyr309 ile temas ediyorlar. Bu bölge, AKR1B1 ilaçlarının seçici '
+         'olmasını sağlayan yer.'),
+        ('Ama bu hâlâ bilgisayar aşaması.', 'Sıradaki adım laboratuvarda enzim inhibisyon testi (IC50) '
+         've hücre deneyleriyle doğrulamak.'),
+    ]),
+    ntotal='408',
+    rng='408 bileşik -11,63 ile +18,41 kkal/mol arasında skor verdi. 110 tanesi -8’den iyi, '
+        '54 tanesi -9’dan iyi, 7 tanesi referans XXQ’dan iyi.',
+    bins=[[-12, -11, 5], [-11, -10, 22], [-10, -9, 27], [-9, -8, 56], [-8, -7, 73], [-7, -6, 81],
+          [-6, -5, 78], [-5, -4, 40], [-4, -3, 13], [-3, -2, 6], [-2, -1, 1], [-1, 0, 2], [0, 1, 0]],
+    chips=chips([('Trp79 2,3 Å', 1), ('Ala299 2,6 Å', 0), ('Trp111 2,6 Å', 1), ('Leu300 2,6 Å', 1),
+                 ('Phe122 2,7 Å', 1), ('Tyr48 2,7 Å', 1), ('Trp219 2,7 Å', 0), ('Cys303 2,7 Å', 1),
+                 ('Phe115', 0), ('Tyr309 3,0 Å', 1), ('Val47', 0), ('Trp20 3,1 Å', 0), ('Thr113', 0),
+                 ('Pro310', 0)]),
+    contactnote='Kırmızı etiketler AKR1B1’in aktif bölgesi ve özgüllük cebi: Tyr48 ve Trp111 enzimin '
+                'katalitik çekirdeğinde, Leu300–Cys303–Tyr309 ise ilaçların seçiciliğini belirleyen cepte. '
+                'En iyi bileşik NADP+ kofaktörüne 5,4 Å mesafede duruyor; yani katalitik merkezin hemen '
+                'yanındaki cebi dolduruyor.',
+    toprows=rows([('6aR,11aR-3,9-dihidroksipterokarpan', -11.63), ('Pseudobaptigenin', -11.62),
+                  ('2′-hidroksipseudobaptigenin', -11.58), ('2′-hidroksidaidzein', -11.35),
+                  ('Avenantramid C', -11.09), ('2-hidroksiformononetin', -10.89)]),
+    caveat='Not: Bu sayfadaki skorlar ve 3B pozlar AKR1B1 için yapılan ayrı taramanın kendi çıktı '
+           'dosyalarından okundu, uydurulmuş değer yok. Bu tarama 8FH5 yapısı üzerinde 408 bileşikle '
+           'yapıldı; sayılar CA II, COX-2 ve CA XII sayfalarındaki Glide SP skorlarıyla doğrudan '
+           'karşılaştırılmamalı, çünkü farklı program ve farklı kütüphaneyle hesaplandılar. '
+           'Docking bir tahmin yöntemidir; etki ancak laboratuvar testiyle kanıtlanır.',
+)
+
+NAV_LABEL = {'caii': 'Karbonik anhidraz II', 'cox2': 'COX-2', 'ca12': 'Karbonik anhidraz XII',
+             'akr1b1': 'AKR1B1'}
+# Docking'i bitmemiş sayfalar yayında değil (taslak/ altında), menüde de görünmüyorlar.
+EXTRA_NAV = []
 
 
 def build(tag, urls):
@@ -577,6 +645,7 @@ def build(tag, urls):
                  ('__NTOTAL__', p['ntotal']), ('__RANGE__', p['rng']), ('__CHIPS__', p['chips']),
                  ('__CONTACTNOTE__', p['contactnote']), ('__TOPROWS__', p['toprows']),
                  ('__CAVEAT__', p['caveat']), ('__NAV__', nav),
+                 ('__SCORETAG__', p.get('scoretag', 'Glide SP · gerçek sonuçlar')),
                  ('__DATA__', json.dumps(data, ensure_ascii=False))]:
         h = h.replace(k, v)
     return h
@@ -586,7 +655,7 @@ if __name__ == '__main__':
     import sys
     urls = json.loads(sys.argv[1]) if len(sys.argv) > 1 else {}
     for tag in PAGES:
-        d = '/home/user/art/' + tag
+        d = os.environ.get('OUTDIR', '/home/user/art') + '/' + tag
         os.makedirs(d, exist_ok=True)
         open(d + '/index.html', 'w', encoding='utf-8').write(build(tag, urls))
         print(d, len(build(tag, urls)))

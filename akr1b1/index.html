@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AKR1B1 · Sorgum hedef tahmini</title>
+<title>AKR1B1 · Sorgum docking</title>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: gururlu ama sade; jurinin 60 saniyesine saygi duyan bir saha karti.
@@ -115,9 +115,6 @@ footer b{color:#fff;display:block;font:700 14px/1.4 Outfit;margin-bottom:4px}
   background:rgba(238,242,230,.1);border:1px solid rgba(238,242,230,.22);color:#eef2e6}
 @media(max-width:860px){.hero,.rgrid{grid-template-columns:minmax(0,1fr)}.viewbox{min-height:320px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-.warn{background:light-dark(#fdf1e6,#2a2015);border:1px solid light-dark(#e9c9a6,#5a3f20);
-  border-left:5px solid var(--brick);border-radius:12px;padding:14px 18px;margin-top:22px;font-size:15px}
-.warn b{font-family:Outfit,sans-serif}
 </style>
 </head>
 <body>
@@ -125,11 +122,11 @@ footer b{color:#fff;display:block;font:700 14px/1.4 Outfit;margin-bottom:4px}
   <div class="wrap">
     <p class="eyebrow">
       <span class="tag hot">Şeker yolu enzimi · tümör ilerlemesi</span>
-      <span class="tag">PDB 1US0</span>
-      <span class="tag">Docking yapılmadı</span>
+      <span class="tag">PDB 8FH5</span>
+      <span class="tag">Ayrı tarama · gerçek sonuçlar</span>
     </p>
     <h1>AKR1B1<small>Aldoz redüktaz · hedef tahmininde 6. sırada çıkan insan enzimi</small></h1>
-    <p class="lede">AKR1B1 (aldoz redüktaz), hücredeki fazla şekeri sorbitole çeviren enzim. Diyabet komplikasyonlarının klasik ilaç hedefi; son yıllarda kolon, meme ve akciğer tümörlerinde de fazla üretildiği, iltihabı ve tümör büyümesini desteklediği gösterildi. Sorgum bileşiklerinin hedef tahmininde karbonik anhidrazlardan sonra en sık çıkan enzimlerden biri.</p>
+    <p class="lede">AKR1B1 (aldoz redüktaz), hücredeki fazla şekeri sorbitole çeviren enzim. Diyabet komplikasyonlarının klasik ilaç hedefi; son yıllarda kolon, meme ve akciğer tümörlerinde de fazla üretildiği, iltihabı ve tümör büyümesini desteklediği gösterildi. Bu hedef için sorgum kütüphanesi ayrı bir taramayla, 8FH5 numaralı insan yapısı üzerinde denendi.</p>
     <div class="hero">
       <div>
         <div class="viewbox">
@@ -146,7 +143,7 @@ footer b{color:#fff;display:block;font:700 14px/1.4 Outfit;margin-bottom:4px}
         </div>
         <div class="ctrls" id="ligpick"></div>
       </div>
-      <dl class="facts"><div class="fact"><dt>Hedef tahmininde sıklık</dt><dd>%25,4<span>Taranan 63 molekülün 16’sı bu enzimi işaret etti</span></dd></div><div class="fact"><dt>Ekrandaki yapı</dt><dd>1US0<span>İnsan aldoz redüktaz, 0,66 Å çözünürlük — dünyanın en keskin protein yapılarından</span></dd></div><div class="fact"><dt>Docking durumu</dt><dd>Yapılmadı<span>Glide SP taraması CA II, CA XII ve COX-2 için yapıldı</span></dd></div></dl>
+      <dl class="facts"><div class="fact"><dt>En iyi docking skoru</dt><dd>-11,63<span>kkal/mol · 6aR,11aR-3,9-dihidroksipterokarpan</span></dd></div><div class="fact"><dt>Referans inhibitör (XXQ)</dt><dd>-10,77<span>8FH5 yapısında enzime bağlı duran molekül</span></dd></div><div class="fact"><dt>Referansı geçen bileşik</dt><dd>7 tane<span>408 bileşiğin 7’si referanstan daha iyi skor verdi</span></dd></div></dl>
     </div>
   </div>
 </header>
@@ -157,47 +154,46 @@ footer b{color:#fff;display:block;font:700 14px/1.4 Outfit;margin-bottom:4px}
       <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
         stroke-width="2" stroke-linecap="round"><circle cx="8" cy="8" r="3.2"/><circle cx="17" cy="15" r="3.2"/>
         <path d="M10.6 9.8 14.4 13.2"/><path d="M8 2.6V4.8M2.6 8h2.2M17 19.2V21"/></svg></span>
-      <span><b>SONUÇLAR</b><em>Bu protein neden seçildi, elimizde ne var, ne eksik? Bas, sade anlatımla gör.</em></span>
+      <span><b>DOCKING SONUÇLARI</b><em>Bu molekül proteine ne kadar iyi tutunuyor? Bas, sade anlatımla gör.</em></span>
       <span class="chev" aria-hidden="true">›</span>
     </button>
 
     <div id="results" hidden>
-      <div class="warn">
-        <b>Önce şunu bilin:</b> Bu proteine <u>henüz docking yapılmadı</u>. Aşağıdaki sayılar,
-        sorgum bileşiklerinin hangi insan proteinlerini hedefleyebileceğini tahmin eden
-        SwissTargetPrediction analizinden geliyor. Uydurulmuş bağlanma skoru yok.
-      </div>
       <div class="rgrid">
         <div class="card">
-          <h3>Sorgum bileşikleri bu proteini ne sıklıkta işaret etti?</h3>
-          <p class="sub">Taranan 63 molekülün kaçı bu proteini olası hedef olarak verdi.</p>
+          <h3>Sorgum bileşikleri, piyasadaki ilaçlarla yan yana</h3>
+          <p class="sub">Çubuk ne kadar uzunsa bağlanma o kadar güçlü. Birim: kkal/mol (eksi değer iyidir).</p>
           <div id="bars"></div>
-          <p class="legend"><span><b style="background:var(--sprout)"></b>Bu protein</span>
-            <span><b style="background:light-dark(#8a8f80,#6e7a66)"></b>Diğer hedefler</span></p>
-          <p class="note">Değerler yüzde; çubuklar SwissTargetPrediction’da her hedefin çıkma sıklığını gösterir, bağlanma skoru değildir.</p>
+          <p class="legend"><span><b style="background:var(--sprout)"></b>Sorgum bileşiği</span>
+            <span><b style="background:light-dark(#8a8f80,#6e7a66)"></b>Bilinen ilaç (kıyas)</span></p>
+          <p class="note">Referans XXQ, 8FH5 kristal yapısında enzime bağlı duran moleküldür; aynı taramada, aynı koşullarda yeniden yerleştirilip kıyas çizgisi olarak kullanıldı.</p>
         </div>
         <div class="card">
           <h3>Bu ne demek? Üç cümlede</h3>
-          <p class="sub">Akademik terim yok.</p>
-          <ul class="simple"><li><span class="n">1</span><span><strong>Hedef tahmini, docking değil.</strong><span>SwissTargetPrediction bir molekülün şeklini, bilinen ilaç moleküllerinin şekilleriyle karşılaştırır ve "bu molekül şuna benziyor, muhtemelen aynı proteine bağlanır" der.</span></span></li><li><span class="n">2</span><span><strong>16 sorgum bileşiği bu enzimi işaret etti.</strong><span>Yani kütüphanenin dörtte biri AKR1B1’e bağlanabilecek yapıda. Bu, hedefi denemeye değer kılan bir sinyal.</span></span></li><li><span class="n">3</span><span><strong>Ama ne kadar sıkı bağlandığını söylemez.</strong><span>Onu ancak docking gösterir; bu enzim için o adım henüz atılmadı, bu yüzden sayfada skor yok.</span></span></li></ul>
+          <p class="sub">Akademik terim yok, kapı kilidi benzetmesi var.</p>
+          <ul class="simple"><li><span class="n">1</span><span><strong>Protein bir kilit, molekül anahtar.</strong><span>Docking, bilgisayarda anahtarı kilide sokup ne kadar oturduğunu ölçmek demek. Skor ne kadar eksiyse tutunma o kadar sıkı.</span></span></li><li><span class="n">2</span><span><strong>Sorgum bileşikleri referansı geçti.</strong><span>Enzimin kendi yapısında bağlı duran referans molekül -10,77 alırken, sorgumun en iyi yedi bileşiği bundan daha iyi skor verdi; ilki -11,63.</span></span></li><li><span class="n">3</span><span><strong>Kazananlar aynı aileden.</strong><span>İlk sıralardaki moleküllerin neredeyse hepsi izoflavon ve pterokarpan türü bitkisel bileşikler. Bu, tesadüfi bir isabet değil, bir kalıp olduğunu gösteriyor.</span></span></li><li><span class="n">4</span><span><strong>Doğru cebe oturuyorlar.</strong><span>Moleküller enzimin "özgüllük cebi" denen bölgesine giriyor: Trp111, Phe122, Leu300, Cys303 ve Tyr309 ile temas ediyorlar. Bu bölge, AKR1B1 ilaçlarının seçici olmasını sağlayan yer.</span></span></li><li><span class="n">5</span><span><strong>Ama bu hâlâ bilgisayar aşaması.</strong><span>Sıradaki adım laboratuvarda enzim inhibisyon testi (IC50) ve hücre deneyleriyle doğrulamak.</span></span></li></ul>
         </div>
       </div>
 
       <div class="rgrid">
         <div class="card">
-          <h3>Ekrandaki 3B yapıda ne görüyorsunuz?</h3>
-          <p class="sub">Sorgum molekülü değil, bu proteinin kendi deneysel yapısı.</p>
-          <ul class="simple"><li><span class="n">1</span><span><strong>Kurdeleler proteinin kendisi.</strong><span>Aldoz redüktazın namlu şeklinde katlanmış hâli; şeker molekülünü içine alıp dönüştürdüğü cep bu namlunun ağzında.</span></span></li><li><span class="n">2</span><span><strong>Sarı çubuklar NADP+ kofaktörü.</strong><span>Enzim onsuz çalışamaz; tepkimenin elektronunu taşıyan yardımcı molekül.</span></span></li><li><span class="n">3</span><span><strong>Turuncu molekül referans inhibitör.</strong><span>IDD594 adlı deneysel ilaç adayı. Sorgum bileşiği değil; cebin nerede olduğunu ve bir inhibitörün nasıl oturduğunu göstermek için duruyor.</span></span></li></ul>
+          <h3>408 bileşiğin tamamı nasıl dağıldı?</h3>
+          <p class="sub">Her çubuk, o aralıkta skor alan bileşik sayısı. Sol taraf = güçlü bağlanma.</p>
+          <div class="fig"><svg id="hist" role="img" aria-label="Docking skoru dağılımı"></svg></div>
+          <p class="note">408 bileşik -11,63 ile +18,41 kkal/mol arasında skor verdi. 110 tanesi -8’den iyi, 54 tanesi -9’dan iyi, 7 tanesi referans XXQ’dan iyi.</p>
         </div>
         <div class="card">
-          <h3>Sıradaki adım</h3>
-          <p class="sub">Bu sayfanın skorlu hâline giden yol.</p>
-          <ul class="simple"><li><span class="n">1</span><span><strong>Grid kutusunu kur.</strong><span>Ekrandaki inhibitörün bulunduğu yere göre, tıpkı CA II ve COX-2’de yapıldığı gibi.</span></span></li><li><span class="n">2</span><span><strong>Glide SP ile kütüphaneyi tara.</strong><span>Aynı 365 bileşik, aynı ayarlar; böylece skorlar diğer hedeflerle karşılaştırılabilir olur.</span></span></li><li><span class="n">3</span><span><strong>Sonucu bu sayfaya ekle.</strong><span>Skor tablosu ve ilaç kıyası, CA II sayfasındaki gibi buraya yerleşir.</span></span></li></ul>
-          <p class="note">Kıyas için bilinen AKR1B1 inhibitörleri: epalrestat (Japonya’da ruhsatlı) ve fidarestat. Docking yapılırsa bunlar referans olarak kullanılabilir.</p>
+          <h3>Molekül proteine nereden tutunuyor?</h3>
+          <p class="sub">Cebi saran amino asitler (4 Å içindekiler, kendi poz dosyalarından ölçüldü).</p>
+          <div class="chips"><span class="chip key">Trp79 2,3 Å</span><span class="chip">Ala299 2,6 Å</span><span class="chip key">Trp111 2,6 Å</span><span class="chip key">Leu300 2,6 Å</span><span class="chip key">Phe122 2,7 Å</span><span class="chip key">Tyr48 2,7 Å</span><span class="chip">Trp219 2,7 Å</span><span class="chip key">Cys303 2,7 Å</span><span class="chip">Phe115</span><span class="chip key">Tyr309 3,0 Å</span><span class="chip">Val47</span><span class="chip">Trp20 3,1 Å</span><span class="chip">Thr113</span><span class="chip">Pro310</span></div>
+          <p class="note">Kırmızı etiketler AKR1B1’in aktif bölgesi ve özgüllük cebi: Tyr48 ve Trp111 enzimin katalitik çekirdeğinde, Leu300–Cys303–Tyr309 ise ilaçların seçiciliğini belirleyen cepte. En iyi bileşik NADP+ kofaktörüne 5,4 Å mesafede duruyor; yani katalitik merkezin hemen yanındaki cebi dolduruyor.</p>
+          <h3 style="margin-top:20px">En iyi 6 sorgum bileşiği</h3>
+          <table><thead><tr><th>Bileşik</th><th style="text-align:right">Skor</th></tr></thead>
+            <tbody><tr><td>6aR,11aR-3,9-dihidroksipterokarpan</td><td class="n">-11.63</td></tr><tr><td>Pseudobaptigenin</td><td class="n">-11.62</td></tr><tr><td>2′-hidroksipseudobaptigenin</td><td class="n">-11.58</td></tr><tr><td>2′-hidroksidaidzein</td><td class="n">-11.35</td></tr><tr><td>Avenantramid C</td><td class="n">-11.09</td></tr><tr><td>2-hidroksiformononetin</td><td class="n">-10.89</td></tr></tbody></table>
         </div>
       </div>
+      <p class="note">Not: Bu sayfadaki skorlar ve 3B pozlar AKR1B1 için yapılan ayrı taramanın kendi çıktı dosyalarından okundu, uydurulmuş değer yok. Bu tarama 8FH5 yapısı üzerinde 408 bileşikle yapıldı; sayılar CA II, COX-2 ve CA XII sayfalarındaki Glide SP skorlarıyla doğrudan karşılaştırılmamalı, çünkü farklı program ve farklı kütüphaneyle hesaplandılar. Docking bir tahmin yöntemidir; etki ancak laboratuvar testiyle kanıtlanır.</p>
     </div>
-  </div>
   </div>
 </section>
 
@@ -206,17 +202,17 @@ footer b{color:#fff;display:block;font:700 14px/1.4 Outfit;margin-bottom:4px}
     <div><b>Nasıl yapıldı</b>425 sorgum bileşiği SMILES olarak toplandı, LigPrep ile 3B hazırlandı,
       PAINS filtresiyle 38 reaktif bileşik atıldı, Tanimoto benzerliğine göre en çeşitli 50 molekül seçildi.
       SwissTargetPrediction ile hedef tahmini yapıldı, en sık çıkan hedeflere Glide SP ile docking uygulandı.</div>
-    <div><b>Yapı ve veri</b>Protein: PDB 1US0 (Schrödinger Protein Preparation ile hazırlanmış hali).
+    <div><b>Yapı ve veri</b>Protein: PDB 8FH5 (Schrödinger Protein Preparation ile hazırlanmış hali).
       Skorlar ve 3B pozlar bu projenin kendi Glide SP çıktılarından alındı.</div>
     <div><b>Diğer hedefler</b>
-      <div class="nav"><a href="../caii/">Karbonik anhidraz II</a><a href="../cox2/">COX-2</a><a href="../ca12/">Karbonik anhidraz XII</a><a href="../esr2/">Östrojen reseptörü β</a><a href="../ca9/">Karbonik anhidraz IX</a></div></div>
+      <div class="nav"><a href="../caii/">Karbonik anhidraz II</a><a href="../cox2/">COX-2</a><a href="../ca12/">Karbonik anhidraz XII</a></div></div>
   </div>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/3Dmol/2.4.2/3Dmol-min.js"></script>
 <script>
 {
-const DATA = {"prot": "1us0_prot.pdb", "cofactors": ["NDP"], "ligs": [{"file": "1us0_lig_ldt.pdb", "label": "Kokristal inhibitör (IDD594)"}], "bars": [{"name": "CA II (karbonik anhidraz II)", "sub": "docking yapıldı", "v": -34.9, "drug": true}, {"name": "CA XII", "sub": "docking yapıldı", "v": -30.2, "drug": true}, {"name": "CA IX", "sub": "docking yapılmadı", "v": -28.6, "drug": true}, {"name": "AKR1B1", "sub": "bu sayfa", "v": -25.4}, {"name": "ESR2 (östrojen reseptörü β)", "sub": "docking yapılmadı", "v": -20.6, "drug": true}], "bins": []};
+const DATA = {"prot": "akr1b1_prot.pdb", "cofactors": ["NAP"], "ligs": [{"file": "akr1b1_lig_top.pdb", "label": "1. 6aR,11aR-3,9-dihidroksipterokarpan"}, {"file": "akr1b1_lig_p2.pdb", "label": "2. Pseudobaptigenin"}, {"file": "akr1b1_lig_ref.pdb", "label": "Referans: XXQ"}], "bars": [{"name": "6aR,11aR-3,9-dihidroksipterokarpan", "sub": "sorgum · 1. sıra", "v": -11.63}, {"name": "Pseudobaptigenin", "sub": "sorgum · 2. sıra", "v": -11.62}, {"name": "2′-hidroksipseudobaptigenin", "sub": "sorgum · 3. sıra", "v": -11.58}, {"name": "2′-hidroksidaidzein", "sub": "sorgum · 4. sıra", "v": -11.35}, {"name": "Avenantramid C", "sub": "sorgum · 5. sıra", "v": -11.09}, {"name": "XXQ (referans inhibitör)", "sub": "8FH5 yapısındaki bağlı molekül", "v": -10.77, "drug": true}], "bins": [[-12, -11, 5], [-11, -10, 22], [-10, -9, 27], [-9, -8, 56], [-8, -7, 73], [-7, -6, 81], [-6, -5, 78], [-5, -4, 40], [-4, -3, 13], [-3, -2, 6], [-2, -1, 1], [-1, 0, 2], [0, 1, 0]]};
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* ---------- bars ---------- */
@@ -225,7 +221,7 @@ const all = DATA.bars;
 const worst = Math.max(...all.map(b => Math.abs(b.v)));
 barsEl.innerHTML = all.map(b => `<div class="row${b.drug ? ' drug' : ''}">
   <div class="nm">${esc(b.name)}${b.sub ? `<i>${esc(b.sub)}</i>` : ''}</div>
-  <div class="sc">%${Math.abs(b.v).toFixed(1)}</div>
+  <div class="sc">${b.v.toFixed(2)}</div>
   <div class="meter"><i style="width:${(Math.abs(b.v) / worst * 100).toFixed(1)}%"></i></div></div>`).join('');
 
 /* ---------- histogram ---------- */
@@ -253,7 +249,7 @@ const drawHist = () => {
   s += `<text x="${padL}" y="${H - 9}" font-size="0" fill="none"></text>`;
   svg.innerHTML = s;
 };
-if (svg) { const ro = new ResizeObserver(drawHist); ro.observe(svg); }
+const ro = new ResizeObserver(drawHist); ro.observe(svg);
 
 /* ---------- docking button ---------- */
 const btn = document.getElementById('dockbtn'), res = document.getElementById('results');
@@ -261,7 +257,7 @@ btn.addEventListener('click', () => {
   const open = btn.getAttribute('aria-expanded') === 'true';
   btn.setAttribute('aria-expanded', String(!open));
   res.hidden = open;
-  if (!open) { if (svg) drawHist(); res.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  if (!open) { drawHist(); res.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
 });
 
 /* ---------- 3D ---------- */

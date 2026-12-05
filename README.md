@@ -12,10 +12,11 @@ bir **DOCKING SONUÇLARI** butonu.
 | [CA II](caii/) | Tümör pH dengesi, karbonik anhidraz ailesi | 5FDI | ✅ Glide SP, 365 bileşik |
 | [COX-2](cox2/) | İltihap kaynaklı tümör gelişimi | 5KIR | ✅ Glide SP, 326 bileşik |
 | [CA XII](ca12/) | Meme kanserinde aşırı üretim | 6R71 | ✅ Glide SP, 367 bileşik |
+| [AKR1B1](akr1b1/) | Şeker yolu, kemoterapi direnci | 8FH5 | ✅ ayrı tarama, 408 bileşik |
 
 Docking sonuçları gelene kadar üç sayfa yayından çekildi; kaynakları `taslak/` altında duruyor
 ve `_config.yml` ile GitHub Pages çıktısına dahil edilmiyor:
-CA IX (3IAI), AKR1B1 (1US0), ERβ / ESR2 (1QKM).
+CA IX (3IAI) ve ERβ / ESR2 (1QKM).
 
 Bu üç taslak sayfada **uydurulmuş skor yoktur**; açıkça "bu proteine henüz
 docking yapılmadı" uyarısı ve SwissTargetPrediction tahmin oranları gösterilir.
@@ -49,7 +50,9 @@ Sayfalar tek dosyadır: HTML + inline CSS/JS, 3B görüntüleme için
 
 ## Teknik notlar
 
-- Bağlanma skorları Schrödinger **Glide SP** ile hesaplandı; AutoDock Vina veya
-  SwissDock skorlarıyla doğrudan karşılaştırılamaz.
+- CA II, COX-2 ve CA XII skorları Schrödinger **Glide SP** ile hesaplandı.
+- AKR1B1 taraması ayrı yapıldı: **8FH5** yapısı, 408 bileşik, kıyas çizgisi yapının kendi
+  bağlı ligandı **XXQ** (-10,77 kkal/mol). Farklı program ve farklı kütüphane kullanıldığı
+  için bu skorlar diğer üç hedefin skorlarıyla doğrudan karşılaştırılmamalıdır.
 - CA XII'de en iyi skoru alan LN-22 doğal bir sorgum bileşiği değil, türev bir bileşiktir.
 - COX-2 bileşik sayısı sunumda 317, ham çıktıda 326 görünmektedir.
