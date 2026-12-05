@@ -168,7 +168,7 @@ footer b{color:#fff;display:block;font:700 14px/1.4 Outfit;margin-bottom:4px}
           <p class="sub">Çubuk ne kadar uzunsa bağlanma o kadar güçlü. Birim: kkal/mol (eksi değer iyidir).</p>
           <div id="bars"></div>
           <p class="legend"><span><b style="background:var(--sprout)"></b>Sorgum bileşiği</span>
-            <span><b style="background:light-dark(#8a8f80,#6e7a66)"></b>__BARLEGEND__</span></p>
+            __BARLEGEND__</p>
           <p class="note">__DRUGNOTE__</p>
         </div>
         <div class="card">
@@ -612,10 +612,8 @@ PAGES['akr1b1'] = dict(
     badge='Şeker yolu enzimi · tümör ilerlemesi',
     pdb='8FH5',
     scoretag='Ayrı tarama · gerçek sonuçlar',
-    barlegend='Referans inhibitör (XXQ)',
     hownote='Sorgum bileşik kütüphanesi AKR1B1 için ayrı bir taramayla denendi: 408 bileşik, '
-            '8FH5 numaralı insan AKR1B1 yapısı, kıyas çizgisi olarak yapının kendi bağlı ligandı '
-            '(XXQ) aynı koşullarda yeniden yerleştirildi.',
+            '8FH5 numaralı insan AKR1B1 yapısı, NADP+ kofaktörü yerinde bırakılarak.',
     datanote='Skorlar ve 3B pozlar bu taramanın kendi çıktı dosyalarından alındı. Bu tarama diğer '
              'üç hedeften farklı bir programla ve farklı bir kütüphaneyle yapıldığı için skorlar '
              'doğrudan karşılaştırılmamalıdır.',
@@ -633,7 +631,7 @@ PAGES['akr1b1'] = dict(
     ]),
     ligs=[('akr1b1_lig_top.pdb', '1. 6aR,11aR-3,9-dihidroksipterokarpan'),
           ('akr1b1_lig_p2.pdb', '2. Pseudobaptigenin'),
-          ('akr1b1_lig_ref.pdb', 'Referans: XXQ')],
+          ('akr1b1_lig_3.pdb', '3. 2′-hidroksipseudobaptigenin')],
     cofactors=['NAP'],
     bars=[
         dict(name='6aR,11aR-3,9-dihidroksipterokarpan', sub='sorgum · 1. sıra', v=-11.63),
@@ -642,16 +640,15 @@ PAGES['akr1b1'] = dict(
         dict(name='2′-hidroksidaidzein', sub='sorgum · 4. sıra', v=-11.35),
         dict(name='Avenantramid C', sub='sorgum · 5. sıra', v=-11.09),
     ],
-    drugnote='Bu hedef için piyasadaki AKR1B1 ilaçları (epalrestat gibi) aynı kutuda taranmadı, o yüzden '
-             'grafikte ilaç çubuğu yok. Elimizdeki tek kıyas çizgisi, 8FH5 yapısında enzime bağlı duran '
-             'kontrol molekülü XXQ: aynı koşullarda -12,49 kkal/mol aldı, yani en iyi sorgum bileşiğimizden '
-             '0,86 kkal/mol daha güçlü bağlandı.',
+    nodrugbar=True,
+    drugnote='Bu hedef için piyasadaki AKR1B1 ilaçları (epalrestat, sorbinil gibi) henüz aynı koşullarda '
+             'taranmadı; o yüzden grafikte ilaç çubuğu yok, sadece sorgum bileşiklerinin kendi skorları var.',
     simple=simple([
         ('Protein bir kilit, molekül anahtar.', 'Docking, bilgisayarda anahtarı kilide sokup ne kadar '
          'oturduğunu ölçmek demek. Skor ne kadar eksiyse tutunma o kadar sıkı.'),
-        ('Sorgum bileşikleri kontrole çok yaklaştı.', 'Enzimin kendi yapısında bağlı duran kontrol molekül '
-         '-12,49 aldı; en iyi sorgum bileşiğimiz -11,63 ile onun 0,86 kkal/mol gerisinde. Yani doğal bir '
-         'bileşik, laboratuvarda tasarlanmış bir inhibitörle aynı kulvarda.'),
+        ('Skorlar bu hedefte çok yüksek çıktı.', 'En iyi bileşik -11,63 aldı; 27 bileşik -10’dan, '
+         '54 bileşik -9’dan iyi skor verdi. Bu, sorgum kütüphanesinin bu enzime genel olarak iyi '
+         'tutunduğunu gösteriyor.'),
         ('Kazananlar aynı aileden.', 'İlk sıralardaki moleküllerin neredeyse hepsi izoflavon ve pterokarpan '
          'türü bitkisel bileşikler. Bu, tesadüfi bir isabet değil, bir kalıp olduğunu gösteriyor.'),
         ('Doğru cebe oturuyorlar.', 'Moleküller enzimin "özgüllük cebi" denen bölgesine giriyor: Trp111, '
@@ -717,7 +714,9 @@ def build(tag, urls):
                  ('__SCORETAG__', p.get('scoretag', 'Glide SP · gerçek sonuçlar')),
                  ('__HOWNOTE__', p.get('hownote', HOWNOTE_DEFAULT)),
                  ('__DATANOTE__', p.get('datanote', DATANOTE_DEFAULT)),
-                 ('__BARTITLE__', BARTITLE), ('__BARLEGEND__', p.get('barlegend', 'Bilinen ilaç (kıyas)')),
+                 ('__BARTITLE__', BARTITLE),
+                 ('__BARLEGEND__', '' if p.get('nodrugbar') else
+                  '<span><b style="background:light-dark(#8a8f80,#6e7a66)"></b>Bilinen ilaç (kıyas)</span>'),
                  ('__DATA__', json.dumps(data, ensure_ascii=False))]:
         h = h.replace(k, v)
     return h
