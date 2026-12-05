@@ -202,11 +202,8 @@ footer b{color:#fff;display:block;font:700 14px/1.4 Outfit;margin-bottom:4px}
 
 <footer class="band">
   <div class="wrap">
-    <div><b>Nasıl yapıldı</b>425 sorgum bileşiği SMILES olarak toplandı, LigPrep ile 3B hazırlandı,
-      PAINS filtresiyle 38 reaktif bileşik atıldı, Tanimoto benzerliğine göre en çeşitli 50 molekül seçildi.
-      SwissTargetPrediction ile hedef tahmini yapıldı, en sık çıkan hedeflere Glide SP ile docking uygulandı.</div>
-    <div><b>Yapı ve veri</b>Protein: PDB __PDB__ (Schrödinger Protein Preparation ile hazırlanmış hali).
-      Skorlar ve 3B pozlar bu projenin kendi Glide SP çıktılarından alındı.</div>
+    <div><b>Nasıl yapıldı</b>__HOWNOTE__</div>
+    <div><b>Yapı ve veri</b>Protein: PDB __PDB__. __DATANOTE__</div>
     <div><b>Diğer hedefler</b>
       <div class="nav">__NAV__</div></div>
   </div>
@@ -366,6 +363,14 @@ boot();
 </body>
 </html>
 """
+
+
+HOWNOTE_DEFAULT = ('425 sorgum bileşiği SMILES olarak toplandı, LigPrep ile 3B hazırlandı, PAINS filtresiyle '
+                   '38 reaktif bileşik atıldı, Tanimoto benzerliğine göre en çeşitli 50 molekül seçildi. '
+                   'SwissTargetPrediction ile hedef tahmini yapıldı, en sık çıkan hedeflere Glide SP ile '
+                   'docking uygulandı.')
+DATANOTE_DEFAULT = ('Schrödinger Protein Preparation ile hazırlanmış hali. Skorlar ve 3B pozlar bu projenin '
+                    'kendi Glide SP çıktılarından alındı.')
 
 
 def rows(top):
@@ -559,6 +564,12 @@ PAGES['akr1b1'] = dict(
     badge='Şeker yolu enzimi · tümör ilerlemesi',
     pdb='8FH5',
     scoretag='Ayrı tarama · gerçek sonuçlar',
+    hownote='Sorgum bileşik kütüphanesi AKR1B1 için ayrı bir taramayla denendi: 408 bileşik, '
+            '8FH5 numaralı insan AKR1B1 yapısı, kıyas çizgisi olarak yapının kendi bağlı ligandı '
+            '(XXQ) aynı koşullarda yeniden yerleştirildi.',
+    datanote='Skorlar ve 3B pozlar bu taramanın kendi çıktı dosyalarından alındı. Bu tarama diğer '
+             'üç hedeften farklı bir programla ve farklı bir kütüphaneyle yapıldığı için skorlar '
+             'doğrudan karşılaştırılmamalıdır.',
     h1='AKR1B1',
     sub='Aldoz redüktaz · hedef tahmininde 6. sırada çıkan insan enzimi',
     lede='AKR1B1 (aldoz redüktaz), hücredeki fazla şekeri sorbitole çeviren enzim. Diyabet '
@@ -646,6 +657,8 @@ def build(tag, urls):
                  ('__CONTACTNOTE__', p['contactnote']), ('__TOPROWS__', p['toprows']),
                  ('__CAVEAT__', p['caveat']), ('__NAV__', nav),
                  ('__SCORETAG__', p.get('scoretag', 'Glide SP · gerçek sonuçlar')),
+                 ('__HOWNOTE__', p.get('hownote', HOWNOTE_DEFAULT)),
+                 ('__DATANOTE__', p.get('datanote', DATANOTE_DEFAULT)),
                  ('__DATA__', json.dumps(data, ensure_ascii=False))]:
         h = h.replace(k, v)
     return h
