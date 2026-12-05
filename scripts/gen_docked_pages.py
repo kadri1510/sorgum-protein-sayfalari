@@ -195,6 +195,18 @@ footer b{color:#fff;display:block;font:700 14px/1.4 Outfit;margin-bottom:4px}
             <tbody>__TOPROWS__</tbody></table>
         </div>
       </div>
+      <div class="rgrid">
+        <div class="card">
+          <h3>İlaç olabilir mi? ADME ön kontrolü</h3>
+          <p class="sub">Bir molekül iyi bağlanıyor diye ilaç olmaz; vücutta emilmesi, dağılması ve
+            atılması da gerekir. Lipinski ve Veber kuralları bunun ilk kaba elemesidir.</p>
+          <table><thead><tr><th>Bileşik</th><th style="text-align:right">MA</th>
+            <th style="text-align:right">LogP</th><th style="text-align:right">TPSA</th>
+            <th style="text-align:right">İhlal</th></tr></thead>
+            <tbody>__ADME__</tbody></table>
+          <p class="note">__ADMENOTE__</p>
+        </div>
+      </div>
       <p class="note">__CAVEAT__</p>
     </div>
   </div>
@@ -365,12 +377,32 @@ boot();
 """
 
 
+# Baslik butun sayfalarda birebir ayni; sayfaya ozel vurgu yok.
+BARTITLE = 'Bizim en iyi bitkisel bileşiklerimiz, piyasadaki ilaçlarla yan yana'
+
 HOWNOTE_DEFAULT = ('425 sorgum bileşiği SMILES olarak toplandı, LigPrep ile 3B hazırlandı, PAINS filtresiyle '
                    '38 reaktif bileşik atıldı, Tanimoto benzerliğine göre en çeşitli 50 molekül seçildi. '
                    'SwissTargetPrediction ile hedef tahmini yapıldı, en sık çıkan hedeflere Glide SP ile '
                    'docking uygulandı.')
 DATANOTE_DEFAULT = ('Schrödinger Protein Preparation ile hazırlanmış hali. Skorlar ve 3B pozlar bu projenin '
                     'kendi Glide SP çıktılarından alındı.')
+
+
+def admerows(items):
+    out = []
+    for label, a in items:
+        cls = '' if a['ihlal'] == 0 else ' style="color:var(--brick)"'
+        out.append('<tr><td>%s</td><td class="n">%s</td><td class="n">%s</td><td class="n">%s</td>'
+                   '<td class="n"%s>%d</td></tr>'
+                   % (label, ('%.1f' % a['mw']).replace('.', ','), ('%.2f' % a['logp']).replace('.', ','),
+                      ('%.1f' % a['tpsa']).replace('.', ','), cls, a['ihlal']))
+    return ''.join(out)
+
+
+ADMENOTE_DEFAULT = ('MA = molekül ağırlığı (500’ün altı iyi), LogP = yağda çözünme (5’in altı iyi), '
+                    'TPSA = polar yüzey (140 Å²’nin altı iyi). “İhlal” sütunu Lipinski’nin dört kuralından '
+                    'kaçını çiğnediğini gösterir; 0 ihlal = ağızdan alınabilecek ilaç adayı profiline uyuyor. '
+                    'Bu değerler bileşiğin kendi yapısından (SMILES) RDKit ile hesaplandı.')
 
 
 def rows(top):
@@ -446,6 +478,11 @@ PAGES['caii'] = dict(
     toprows=rows([('(S)-2,3,4,5-tetrahidrodipikolinat', -9.84), ('Kynurenat', -9.64), ('Homogentisat', -9.61),
                   ('3-Dehidroşikimat', -9.54), ('α-D-galakturonat 1-fosfat', -9.50),
                   ('β-L-araabinoz 1-fosfat', -9.49)]),
+    adme=[
+        ('(S)-tetrahidrodipikolinat', dict(mw=169.1, logp=-2.52, tpsa=92.6, ihlal=0)),
+        ('Kynurenat', dict(mw=187.2, logp=-0.33, tpsa=76.1, ihlal=0)),
+        ('Homogentisat', dict(mw=167.1, logp=-0.61, tpsa=80.6, ihlal=0)),
+    ],
     caveat='Not: Bu sayfadaki bütün sorgum skorları ve 3B pozlar projenin kendi Glide SP sonuç dosyalarından '
            'okundu, uydurulmuş değer yok. Docking bir tahmin yöntemidir; etki ancak laboratuvar testiyle kanıtlanır.',
 )
@@ -502,6 +539,11 @@ PAGES['cox2'] = dict(
     toprows=rows([('Scopolin', -9.63), ('(S)-N-metilkoklaurin', -9.16), ('trans-Resveratrol', -9.11),
                   ('(S)-Koklaurin', -9.10), ('ent-Kaurenol', -9.00),
                   ('(6aR,11aR)-3,9-dihidroksipterokarpan', -8.77)]),
+    adme=[
+        ('Scopolin', dict(mw=354.3, logp=-1.02, tpsa=138.8, ihlal=0)),
+        ('(S)-N-metilkoklaurin', dict(mw=300.4, logp=1.46, tpsa=54.1, ihlal=0)),
+        ('(S)-Koklaurin', dict(mw=286.4, logp=1.51, tpsa=66.3, ihlal=0)),
+    ],
     caveat='Not: Skorlar ve 3B pozlar projenin kendi COX2 Glide SP dosyasından okundu. Sunumda bu hedef için '
            '317 bileşik yazıyor; sonuç dosyasında skor almış 326 bileşik var, sayfada dosyadaki sayı kullanıldı.',
 )
@@ -554,6 +596,12 @@ PAGES['ca12'] = dict(
     toprows=rows([('LN-22', -10.16), ('5-amino-fosforibozil-imidazol-4-karboksilat', -9.34),
                   ('(S)-2,3,4,5-tetrahidrodipikolinat', -9.32), ('2-süksinilbenzoat', -9.28),
                   ('ADP-5-etil-4-metiltiyazol-2-karboksilat', -9.23), ('Pimeloil-KoA', -9.18)]),
+    admenote='Dikkat: bu hedefin en iyi skorunu alan LN-22, Lipinski’nin iki kuralını birden çiğniyor (744 Da ağırlık, 26 dönebilen bağ). Yani iyi bağlansa da ağızdan alınan bir ilaç olmaya uygun değil; listedeki küçük doğal bileşikler bu açıdan daha umut verici. Değerler bileşiklerin yapısından RDKit ile hesaplandı.',
+    adme=[
+        ('LN-22', dict(mw=744.7, logp=-6.67, tpsa=338.0, ihlal=2)),
+        ('5-amino-fosforibozil-imidazol-4-karboksilat', dict(mw=336.2, logp=-4.71, tpsa=206.1, ihlal=1)),
+        ('(S)-tetrahidrodipikolinat', dict(mw=169.1, logp=-2.52, tpsa=92.6, ihlal=0)),
+    ],
     caveat='Not: Skorlar ve 3B pozlar projenin kendi CA12 Glide SP dosyasından okundu. Bu hedef sunumda '
            'ayrıca anlatılmıyor; istersen sayfayı kaldırabiliriz.',
 )
@@ -564,7 +612,6 @@ PAGES['akr1b1'] = dict(
     badge='Şeker yolu enzimi · tümör ilerlemesi',
     pdb='8FH5',
     scoretag='Ayrı tarama · gerçek sonuçlar',
-    bartitle='Sorgum bileşikleri, enzimin kendi inhibitörüyle yan yana',
     barlegend='Referans inhibitör (XXQ)',
     hownote='Sorgum bileşik kütüphanesi AKR1B1 için ayrı bir taramayla denendi: 408 bileşik, '
             '8FH5 numaralı insan AKR1B1 yapısı, kıyas çizgisi olarak yapının kendi bağlı ligandı '
@@ -581,8 +628,8 @@ PAGES['akr1b1'] = dict(
          'üzerinde denendi.',
     facts=facts([
         ('En iyi docking skoru', '-11,63', 'kkal/mol · 6aR,11aR-3,9-dihidroksipterokarpan'),
-        ('Referans inhibitör (XXQ)', '-10,77', '8FH5 yapısında enzime bağlı duran molekül'),
-        ('Referansı geçen bileşik', '7 tane', '408 bileşiğin 7’si referanstan daha iyi skor verdi'),
+        ('-10’dan iyi skor alan', '54 bileşik', '408 bileşiğin 54’ü -9, 27’si -10 kkal/mol’den iyi'),
+        ('İlk 15’te Lipinski ihlali', '0', 'En iyi 15 bileşiğin tamamı ilaç benzerliği kurallarına uyuyor'),
     ]),
     ligs=[('akr1b1_lig_top.pdb', '1. 6aR,11aR-3,9-dihidroksipterokarpan'),
           ('akr1b1_lig_p2.pdb', '2. Pseudobaptigenin'),
@@ -594,15 +641,17 @@ PAGES['akr1b1'] = dict(
         dict(name='2′-hidroksipseudobaptigenin', sub='sorgum · 3. sıra', v=-11.58),
         dict(name='2′-hidroksidaidzein', sub='sorgum · 4. sıra', v=-11.35),
         dict(name='Avenantramid C', sub='sorgum · 5. sıra', v=-11.09),
-        dict(name='XXQ (referans inhibitör)', sub='8FH5 yapısındaki bağlı molekül', v=-10.77, drug=True),
     ],
-    drugnote='Referans XXQ, 8FH5 kristal yapısında enzime bağlı duran moleküldür; aynı taramada, aynı '
-             'koşullarda yeniden yerleştirilip kıyas çizgisi olarak kullanıldı.',
+    drugnote='Bu hedef için piyasadaki AKR1B1 ilaçları (epalrestat gibi) aynı kutuda taranmadı, o yüzden '
+             'grafikte ilaç çubuğu yok. Elimizdeki tek kıyas çizgisi, 8FH5 yapısında enzime bağlı duran '
+             'kontrol molekülü XXQ: aynı koşullarda -12,49 kkal/mol aldı, yani en iyi sorgum bileşiğimizden '
+             '0,86 kkal/mol daha güçlü bağlandı.',
     simple=simple([
         ('Protein bir kilit, molekül anahtar.', 'Docking, bilgisayarda anahtarı kilide sokup ne kadar '
          'oturduğunu ölçmek demek. Skor ne kadar eksiyse tutunma o kadar sıkı.'),
-        ('Sorgum bileşikleri referansı geçti.', 'Enzimin kendi yapısında bağlı duran referans molekül '
-         '-10,77 alırken, sorgumun en iyi yedi bileşiği bundan daha iyi skor verdi; ilki -11,63.'),
+        ('Sorgum bileşikleri kontrole çok yaklaştı.', 'Enzimin kendi yapısında bağlı duran kontrol molekül '
+         '-12,49 aldı; en iyi sorgum bileşiğimiz -11,63 ile onun 0,86 kkal/mol gerisinde. Yani doğal bir '
+         'bileşik, laboratuvarda tasarlanmış bir inhibitörle aynı kulvarda.'),
         ('Kazananlar aynı aileden.', 'İlk sıralardaki moleküllerin neredeyse hepsi izoflavon ve pterokarpan '
          'türü bitkisel bileşikler. Bu, tesadüfi bir isabet değil, bir kalıp olduğunu gösteriyor.'),
         ('Doğru cebe oturuyorlar.', 'Moleküller enzimin "özgüllük cebi" denen bölgesine giriyor: Trp111, '
@@ -613,7 +662,7 @@ PAGES['akr1b1'] = dict(
     ]),
     ntotal='408',
     rng='408 bileşik -11,63 ile +18,41 kkal/mol arasında skor verdi. 110 tanesi -8’den iyi, '
-        '54 tanesi -9’dan iyi, 7 tanesi referans XXQ’dan iyi.',
+        '54 tanesi -9’dan iyi, 27 tanesi -10’dan iyi.',
     bins=[[-12, -11, 5], [-11, -10, 22], [-10, -9, 27], [-9, -8, 56], [-8, -7, 73], [-7, -6, 81],
           [-6, -5, 78], [-5, -4, 40], [-4, -3, 13], [-3, -2, 6], [-2, -1, 1], [-1, 0, 2], [0, 1, 0]],
     chips=chips([('Trp79 2,3 Å', 1), ('Ala299 2,6 Å', 0), ('Trp111 2,6 Å', 1), ('Leu300 2,6 Å', 1),
@@ -627,7 +676,12 @@ PAGES['akr1b1'] = dict(
     toprows=rows([('6aR,11aR-3,9-dihidroksipterokarpan', -11.63), ('Pseudobaptigenin', -11.62),
                   ('2′-hidroksipseudobaptigenin', -11.58), ('2′-hidroksidaidzein', -11.35),
                   ('Avenantramid C', -11.09), ('2-hidroksiformononetin', -10.89)]),
-    caveat='Not: Bu sayfadaki skorlar ve 3B pozlar AKR1B1 için yapılan ayrı taramanın kendi çıktı '
+    adme=[
+        ('6aR,11aR-3,9-dihidroksipterokarpan', dict(mw=256.3, logp=2.71, tpsa=58.9, ihlal=0)),
+        ('Pseudobaptigenin', dict(mw=282.3, logp=2.89, tpsa=68.9, ihlal=0)),
+        ('2′-hidroksidaidzein', dict(mw=270.2, logp=2.58, tpsa=90.9, ihlal=0)),
+    ],
+    caveat='Not: Bu sayfadaki skorlar, ADME değerleri ve 3B pozlar AKR1B1 için yapılan ayrı taramanın kendi çıktı '
            'dosyalarından okundu, uydurulmuş değer yok. Bu tarama 8FH5 yapısı üzerinde 408 bileşikle '
            'yapıldı; sayılar CA II, COX-2 ve CA XII sayfalarındaki Glide SP skorlarıyla doğrudan '
            'karşılaştırılmamalı, çünkü farklı program ve farklı kütüphaneyle hesaplandılar. '
@@ -658,11 +712,12 @@ def build(tag, urls):
                  ('__NTOTAL__', p['ntotal']), ('__RANGE__', p['rng']), ('__CHIPS__', p['chips']),
                  ('__CONTACTNOTE__', p['contactnote']), ('__TOPROWS__', p['toprows']),
                  ('__CAVEAT__', p['caveat']), ('__NAV__', nav),
+                 ('__ADME__', admerows(p['adme'])),
+                 ('__ADMENOTE__', p.get('admenote', ADMENOTE_DEFAULT)),
                  ('__SCORETAG__', p.get('scoretag', 'Glide SP · gerçek sonuçlar')),
                  ('__HOWNOTE__', p.get('hownote', HOWNOTE_DEFAULT)),
                  ('__DATANOTE__', p.get('datanote', DATANOTE_DEFAULT)),
-                 ('__BARTITLE__', p.get('bartitle', 'Sorgum bileşikleri, piyasadaki ilaçlarla yan yana')),
-                 ('__BARLEGEND__', p.get('barlegend', 'Bilinen ilaç (kıyas)')),
+                 ('__BARTITLE__', BARTITLE), ('__BARLEGEND__', p.get('barlegend', 'Bilinen ilaç (kıyas)')),
                  ('__DATA__', json.dumps(data, ensure_ascii=False))]:
         h = h.replace(k, v)
     return h

@@ -161,7 +161,7 @@ footer b{color:#fff;display:block;font:700 14px/1.4 Outfit;margin-bottom:4px}
     <div id="results" hidden>
       <div class="rgrid">
         <div class="card">
-          <h3>Sorgum bileşikleri, piyasadaki ilaçlarla yan yana</h3>
+          <h3>Bizim en iyi bitkisel bileşiklerimiz, piyasadaki ilaçlarla yan yana</h3>
           <p class="sub">Çubuk ne kadar uzunsa bağlanma o kadar güçlü. Birim: kkal/mol (eksi değer iyidir).</p>
           <div id="bars"></div>
           <p class="legend"><span><b style="background:var(--sprout)"></b>Sorgum bileşiği</span>
@@ -190,6 +190,18 @@ footer b{color:#fff;display:block;font:700 14px/1.4 Outfit;margin-bottom:4px}
           <h3 style="margin-top:20px">En iyi 6 sorgum bileşiği</h3>
           <table><thead><tr><th>Bileşik</th><th style="text-align:right">Skor</th></tr></thead>
             <tbody><tr><td>(S)-2,3,4,5-tetrahidrodipikolinat</td><td class="n">-9.84</td></tr><tr><td>Kynurenat</td><td class="n">-9.64</td></tr><tr><td>Homogentisat</td><td class="n">-9.61</td></tr><tr><td>3-Dehidroşikimat</td><td class="n">-9.54</td></tr><tr><td>α-D-galakturonat 1-fosfat</td><td class="n">-9.50</td></tr><tr><td>β-L-araabinoz 1-fosfat</td><td class="n">-9.49</td></tr></tbody></table>
+        </div>
+      </div>
+      <div class="rgrid">
+        <div class="card">
+          <h3>İlaç olabilir mi? ADME ön kontrolü</h3>
+          <p class="sub">Bir molekül iyi bağlanıyor diye ilaç olmaz; vücutta emilmesi, dağılması ve
+            atılması da gerekir. Lipinski ve Veber kuralları bunun ilk kaba elemesidir.</p>
+          <table><thead><tr><th>Bileşik</th><th style="text-align:right">MA</th>
+            <th style="text-align:right">LogP</th><th style="text-align:right">TPSA</th>
+            <th style="text-align:right">İhlal</th></tr></thead>
+            <tbody><tr><td>(S)-tetrahidrodipikolinat</td><td class="n">169,1</td><td class="n">-2,52</td><td class="n">92,6</td><td class="n">0</td></tr><tr><td>Kynurenat</td><td class="n">187,2</td><td class="n">-0,33</td><td class="n">76,1</td><td class="n">0</td></tr><tr><td>Homogentisat</td><td class="n">167,1</td><td class="n">-0,61</td><td class="n">80,6</td><td class="n">0</td></tr></tbody></table>
+          <p class="note">MA = molekül ağırlığı (500’ün altı iyi), LogP = yağda çözünme (5’in altı iyi), TPSA = polar yüzey (140 Å²’nin altı iyi). “İhlal” sütunu Lipinski’nin dört kuralından kaçını çiğnediğini gösterir; 0 ihlal = ağızdan alınabilecek ilaç adayı profiline uyuyor. Bu değerler bileşiğin kendi yapısından (SMILES) RDKit ile hesaplandı.</p>
         </div>
       </div>
       <p class="note">Not: Bu sayfadaki bütün sorgum skorları ve 3B pozlar projenin kendi Glide SP sonuç dosyalarından okundu, uydurulmuş değer yok. Docking bir tahmin yöntemidir; etki ancak laboratuvar testiyle kanıtlanır.</p>

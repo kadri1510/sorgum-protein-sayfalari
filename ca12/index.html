@@ -161,7 +161,7 @@ footer b{color:#fff;display:block;font:700 14px/1.4 Outfit;margin-bottom:4px}
     <div id="results" hidden>
       <div class="rgrid">
         <div class="card">
-          <h3>Sorgum bileşikleri, piyasadaki ilaçlarla yan yana</h3>
+          <h3>Bizim en iyi bitkisel bileşiklerimiz, piyasadaki ilaçlarla yan yana</h3>
           <p class="sub">Çubuk ne kadar uzunsa bağlanma o kadar güçlü. Birim: kkal/mol (eksi değer iyidir).</p>
           <div id="bars"></div>
           <p class="legend"><span><b style="background:var(--sprout)"></b>Sorgum bileşiği</span>
@@ -190,6 +190,18 @@ footer b{color:#fff;display:block;font:700 14px/1.4 Outfit;margin-bottom:4px}
           <h3 style="margin-top:20px">En iyi 6 sorgum bileşiği</h3>
           <table><thead><tr><th>Bileşik</th><th style="text-align:right">Skor</th></tr></thead>
             <tbody><tr><td>LN-22</td><td class="n">-10.16</td></tr><tr><td>5-amino-fosforibozil-imidazol-4-karboksilat</td><td class="n">-9.34</td></tr><tr><td>(S)-2,3,4,5-tetrahidrodipikolinat</td><td class="n">-9.32</td></tr><tr><td>2-süksinilbenzoat</td><td class="n">-9.28</td></tr><tr><td>ADP-5-etil-4-metiltiyazol-2-karboksilat</td><td class="n">-9.23</td></tr><tr><td>Pimeloil-KoA</td><td class="n">-9.18</td></tr></tbody></table>
+        </div>
+      </div>
+      <div class="rgrid">
+        <div class="card">
+          <h3>İlaç olabilir mi? ADME ön kontrolü</h3>
+          <p class="sub">Bir molekül iyi bağlanıyor diye ilaç olmaz; vücutta emilmesi, dağılması ve
+            atılması da gerekir. Lipinski ve Veber kuralları bunun ilk kaba elemesidir.</p>
+          <table><thead><tr><th>Bileşik</th><th style="text-align:right">MA</th>
+            <th style="text-align:right">LogP</th><th style="text-align:right">TPSA</th>
+            <th style="text-align:right">İhlal</th></tr></thead>
+            <tbody><tr><td>LN-22</td><td class="n">744,7</td><td class="n">-6,67</td><td class="n">338,0</td><td class="n" style="color:var(--brick)">2</td></tr><tr><td>5-amino-fosforibozil-imidazol-4-karboksilat</td><td class="n">336,2</td><td class="n">-4,71</td><td class="n">206,1</td><td class="n" style="color:var(--brick)">1</td></tr><tr><td>(S)-tetrahidrodipikolinat</td><td class="n">169,1</td><td class="n">-2,52</td><td class="n">92,6</td><td class="n">0</td></tr></tbody></table>
+          <p class="note">Dikkat: bu hedefin en iyi skorunu alan LN-22, Lipinski’nin iki kuralını birden çiğniyor (744 Da ağırlık, 26 dönebilen bağ). Yani iyi bağlansa da ağızdan alınan bir ilaç olmaya uygun değil; listedeki küçük doğal bileşikler bu açıdan daha umut verici. Değerler bileşiklerin yapısından RDKit ile hesaplandı.</p>
         </div>
       </div>
       <p class="note">Not: Skorlar ve 3B pozlar projenin kendi CA12 Glide SP dosyasından okundu. Bu hedef sunumda ayrıca anlatılmıyor; istersen sayfayı kaldırabiliriz.</p>

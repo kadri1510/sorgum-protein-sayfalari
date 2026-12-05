@@ -161,7 +161,7 @@ footer b{color:#fff;display:block;font:700 14px/1.4 Outfit;margin-bottom:4px}
     <div id="results" hidden>
       <div class="rgrid">
         <div class="card">
-          <h3>Sorgum bileşikleri, piyasadaki ilaçlarla yan yana</h3>
+          <h3>Bizim en iyi bitkisel bileşiklerimiz, piyasadaki ilaçlarla yan yana</h3>
           <p class="sub">Çubuk ne kadar uzunsa bağlanma o kadar güçlü. Birim: kkal/mol (eksi değer iyidir).</p>
           <div id="bars"></div>
           <p class="legend"><span><b style="background:var(--sprout)"></b>Sorgum bileşiği</span>
@@ -190,6 +190,18 @@ footer b{color:#fff;display:block;font:700 14px/1.4 Outfit;margin-bottom:4px}
           <h3 style="margin-top:20px">En iyi 6 sorgum bileşiği</h3>
           <table><thead><tr><th>Bileşik</th><th style="text-align:right">Skor</th></tr></thead>
             <tbody><tr><td>Scopolin</td><td class="n">-9.63</td></tr><tr><td>(S)-N-metilkoklaurin</td><td class="n">-9.16</td></tr><tr><td>trans-Resveratrol</td><td class="n">-9.11</td></tr><tr><td>(S)-Koklaurin</td><td class="n">-9.10</td></tr><tr><td>ent-Kaurenol</td><td class="n">-9.00</td></tr><tr><td>(6aR,11aR)-3,9-dihidroksipterokarpan</td><td class="n">-8.77</td></tr></tbody></table>
+        </div>
+      </div>
+      <div class="rgrid">
+        <div class="card">
+          <h3>İlaç olabilir mi? ADME ön kontrolü</h3>
+          <p class="sub">Bir molekül iyi bağlanıyor diye ilaç olmaz; vücutta emilmesi, dağılması ve
+            atılması da gerekir. Lipinski ve Veber kuralları bunun ilk kaba elemesidir.</p>
+          <table><thead><tr><th>Bileşik</th><th style="text-align:right">MA</th>
+            <th style="text-align:right">LogP</th><th style="text-align:right">TPSA</th>
+            <th style="text-align:right">İhlal</th></tr></thead>
+            <tbody><tr><td>Scopolin</td><td class="n">354,3</td><td class="n">-1,02</td><td class="n">138,8</td><td class="n">0</td></tr><tr><td>(S)-N-metilkoklaurin</td><td class="n">300,4</td><td class="n">1,46</td><td class="n">54,1</td><td class="n">0</td></tr><tr><td>(S)-Koklaurin</td><td class="n">286,4</td><td class="n">1,51</td><td class="n">66,3</td><td class="n">0</td></tr></tbody></table>
+          <p class="note">MA = molekül ağırlığı (500’ün altı iyi), LogP = yağda çözünme (5’in altı iyi), TPSA = polar yüzey (140 Å²’nin altı iyi). “İhlal” sütunu Lipinski’nin dört kuralından kaçını çiğnediğini gösterir; 0 ihlal = ağızdan alınabilecek ilaç adayı profiline uyuyor. Bu değerler bileşiğin kendi yapısından (SMILES) RDKit ile hesaplandı.</p>
         </div>
       </div>
       <p class="note">Not: Skorlar ve 3B pozlar projenin kendi COX2 Glide SP dosyasından okundu. Sunumda bu hedef için 317 bileşik yazıyor; sonuç dosyasında skor almış 326 bileşik var, sayfada dosyadaki sayı kullanıldı.</p>

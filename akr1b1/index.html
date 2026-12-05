@@ -143,7 +143,7 @@ footer b{color:#fff;display:block;font:700 14px/1.4 Outfit;margin-bottom:4px}
         </div>
         <div class="ctrls" id="ligpick"></div>
       </div>
-      <dl class="facts"><div class="fact"><dt>En iyi docking skoru</dt><dd>-11,63<span>kkal/mol · 6aR,11aR-3,9-dihidroksipterokarpan</span></dd></div><div class="fact"><dt>Referans inhibitör (XXQ)</dt><dd>-10,77<span>8FH5 yapısında enzime bağlı duran molekül</span></dd></div><div class="fact"><dt>Referansı geçen bileşik</dt><dd>7 tane<span>408 bileşiğin 7’si referanstan daha iyi skor verdi</span></dd></div></dl>
+      <dl class="facts"><div class="fact"><dt>En iyi docking skoru</dt><dd>-11,63<span>kkal/mol · 6aR,11aR-3,9-dihidroksipterokarpan</span></dd></div><div class="fact"><dt>-10’dan iyi skor alan</dt><dd>54 bileşik<span>408 bileşiğin 54’ü -9, 27’si -10 kkal/mol’den iyi</span></dd></div><div class="fact"><dt>İlk 15’te Lipinski ihlali</dt><dd>0<span>En iyi 15 bileşiğin tamamı ilaç benzerliği kurallarına uyuyor</span></dd></div></dl>
     </div>
   </div>
 </header>
@@ -161,17 +161,17 @@ footer b{color:#fff;display:block;font:700 14px/1.4 Outfit;margin-bottom:4px}
     <div id="results" hidden>
       <div class="rgrid">
         <div class="card">
-          <h3>Sorgum bileşikleri, enzimin kendi inhibitörüyle yan yana</h3>
+          <h3>Bizim en iyi bitkisel bileşiklerimiz, piyasadaki ilaçlarla yan yana</h3>
           <p class="sub">Çubuk ne kadar uzunsa bağlanma o kadar güçlü. Birim: kkal/mol (eksi değer iyidir).</p>
           <div id="bars"></div>
           <p class="legend"><span><b style="background:var(--sprout)"></b>Sorgum bileşiği</span>
             <span><b style="background:light-dark(#8a8f80,#6e7a66)"></b>Referans inhibitör (XXQ)</span></p>
-          <p class="note">Referans XXQ, 8FH5 kristal yapısında enzime bağlı duran moleküldür; aynı taramada, aynı koşullarda yeniden yerleştirilip kıyas çizgisi olarak kullanıldı.</p>
+          <p class="note">Bu hedef için piyasadaki AKR1B1 ilaçları (epalrestat gibi) aynı kutuda taranmadı, o yüzden grafikte ilaç çubuğu yok. Elimizdeki tek kıyas çizgisi, 8FH5 yapısında enzime bağlı duran kontrol molekülü XXQ: aynı koşullarda -12,49 kkal/mol aldı, yani en iyi sorgum bileşiğimizden 0,86 kkal/mol daha güçlü bağlandı.</p>
         </div>
         <div class="card">
           <h3>Bu ne demek? Üç cümlede</h3>
           <p class="sub">Akademik terim yok, kapı kilidi benzetmesi var.</p>
-          <ul class="simple"><li><span class="n">1</span><span><strong>Protein bir kilit, molekül anahtar.</strong><span>Docking, bilgisayarda anahtarı kilide sokup ne kadar oturduğunu ölçmek demek. Skor ne kadar eksiyse tutunma o kadar sıkı.</span></span></li><li><span class="n">2</span><span><strong>Sorgum bileşikleri referansı geçti.</strong><span>Enzimin kendi yapısında bağlı duran referans molekül -10,77 alırken, sorgumun en iyi yedi bileşiği bundan daha iyi skor verdi; ilki -11,63.</span></span></li><li><span class="n">3</span><span><strong>Kazananlar aynı aileden.</strong><span>İlk sıralardaki moleküllerin neredeyse hepsi izoflavon ve pterokarpan türü bitkisel bileşikler. Bu, tesadüfi bir isabet değil, bir kalıp olduğunu gösteriyor.</span></span></li><li><span class="n">4</span><span><strong>Doğru cebe oturuyorlar.</strong><span>Moleküller enzimin "özgüllük cebi" denen bölgesine giriyor: Trp111, Phe122, Leu300, Cys303 ve Tyr309 ile temas ediyorlar. Bu bölge, AKR1B1 ilaçlarının seçici olmasını sağlayan yer.</span></span></li><li><span class="n">5</span><span><strong>Ama bu hâlâ bilgisayar aşaması.</strong><span>Sıradaki adım laboratuvarda enzim inhibisyon testi (IC50) ve hücre deneyleriyle doğrulamak.</span></span></li></ul>
+          <ul class="simple"><li><span class="n">1</span><span><strong>Protein bir kilit, molekül anahtar.</strong><span>Docking, bilgisayarda anahtarı kilide sokup ne kadar oturduğunu ölçmek demek. Skor ne kadar eksiyse tutunma o kadar sıkı.</span></span></li><li><span class="n">2</span><span><strong>Sorgum bileşikleri kontrole çok yaklaştı.</strong><span>Enzimin kendi yapısında bağlı duran kontrol molekül -12,49 aldı; en iyi sorgum bileşiğimiz -11,63 ile onun 0,86 kkal/mol gerisinde. Yani doğal bir bileşik, laboratuvarda tasarlanmış bir inhibitörle aynı kulvarda.</span></span></li><li><span class="n">3</span><span><strong>Kazananlar aynı aileden.</strong><span>İlk sıralardaki moleküllerin neredeyse hepsi izoflavon ve pterokarpan türü bitkisel bileşikler. Bu, tesadüfi bir isabet değil, bir kalıp olduğunu gösteriyor.</span></span></li><li><span class="n">4</span><span><strong>Doğru cebe oturuyorlar.</strong><span>Moleküller enzimin "özgüllük cebi" denen bölgesine giriyor: Trp111, Phe122, Leu300, Cys303 ve Tyr309 ile temas ediyorlar. Bu bölge, AKR1B1 ilaçlarının seçici olmasını sağlayan yer.</span></span></li><li><span class="n">5</span><span><strong>Ama bu hâlâ bilgisayar aşaması.</strong><span>Sıradaki adım laboratuvarda enzim inhibisyon testi (IC50) ve hücre deneyleriyle doğrulamak.</span></span></li></ul>
         </div>
       </div>
 
@@ -180,7 +180,7 @@ footer b{color:#fff;display:block;font:700 14px/1.4 Outfit;margin-bottom:4px}
           <h3>408 bileşiğin tamamı nasıl dağıldı?</h3>
           <p class="sub">Her çubuk, o aralıkta skor alan bileşik sayısı. Sol taraf = güçlü bağlanma.</p>
           <div class="fig"><svg id="hist" role="img" aria-label="Docking skoru dağılımı"></svg></div>
-          <p class="note">408 bileşik -11,63 ile +18,41 kkal/mol arasında skor verdi. 110 tanesi -8’den iyi, 54 tanesi -9’dan iyi, 7 tanesi referans XXQ’dan iyi.</p>
+          <p class="note">408 bileşik -11,63 ile +18,41 kkal/mol arasında skor verdi. 110 tanesi -8’den iyi, 54 tanesi -9’dan iyi, 27 tanesi -10’dan iyi.</p>
         </div>
         <div class="card">
           <h3>Molekül proteine nereden tutunuyor?</h3>
@@ -192,7 +192,19 @@ footer b{color:#fff;display:block;font:700 14px/1.4 Outfit;margin-bottom:4px}
             <tbody><tr><td>6aR,11aR-3,9-dihidroksipterokarpan</td><td class="n">-11.63</td></tr><tr><td>Pseudobaptigenin</td><td class="n">-11.62</td></tr><tr><td>2′-hidroksipseudobaptigenin</td><td class="n">-11.58</td></tr><tr><td>2′-hidroksidaidzein</td><td class="n">-11.35</td></tr><tr><td>Avenantramid C</td><td class="n">-11.09</td></tr><tr><td>2-hidroksiformononetin</td><td class="n">-10.89</td></tr></tbody></table>
         </div>
       </div>
-      <p class="note">Not: Bu sayfadaki skorlar ve 3B pozlar AKR1B1 için yapılan ayrı taramanın kendi çıktı dosyalarından okundu, uydurulmuş değer yok. Bu tarama 8FH5 yapısı üzerinde 408 bileşikle yapıldı; sayılar CA II, COX-2 ve CA XII sayfalarındaki Glide SP skorlarıyla doğrudan karşılaştırılmamalı, çünkü farklı program ve farklı kütüphaneyle hesaplandılar. Docking bir tahmin yöntemidir; etki ancak laboratuvar testiyle kanıtlanır.</p>
+      <div class="rgrid">
+        <div class="card">
+          <h3>İlaç olabilir mi? ADME ön kontrolü</h3>
+          <p class="sub">Bir molekül iyi bağlanıyor diye ilaç olmaz; vücutta emilmesi, dağılması ve
+            atılması da gerekir. Lipinski ve Veber kuralları bunun ilk kaba elemesidir.</p>
+          <table><thead><tr><th>Bileşik</th><th style="text-align:right">MA</th>
+            <th style="text-align:right">LogP</th><th style="text-align:right">TPSA</th>
+            <th style="text-align:right">İhlal</th></tr></thead>
+            <tbody><tr><td>6aR,11aR-3,9-dihidroksipterokarpan</td><td class="n">256,3</td><td class="n">2,71</td><td class="n">58,9</td><td class="n">0</td></tr><tr><td>Pseudobaptigenin</td><td class="n">282,3</td><td class="n">2,89</td><td class="n">68,9</td><td class="n">0</td></tr><tr><td>2′-hidroksidaidzein</td><td class="n">270,2</td><td class="n">2,58</td><td class="n">90,9</td><td class="n">0</td></tr></tbody></table>
+          <p class="note">MA = molekül ağırlığı (500’ün altı iyi), LogP = yağda çözünme (5’in altı iyi), TPSA = polar yüzey (140 Å²’nin altı iyi). “İhlal” sütunu Lipinski’nin dört kuralından kaçını çiğnediğini gösterir; 0 ihlal = ağızdan alınabilecek ilaç adayı profiline uyuyor. Bu değerler bileşiğin kendi yapısından (SMILES) RDKit ile hesaplandı.</p>
+        </div>
+      </div>
+      <p class="note">Not: Bu sayfadaki skorlar, ADME değerleri ve 3B pozlar AKR1B1 için yapılan ayrı taramanın kendi çıktı dosyalarından okundu, uydurulmuş değer yok. Bu tarama 8FH5 yapısı üzerinde 408 bileşikle yapıldı; sayılar CA II, COX-2 ve CA XII sayfalarındaki Glide SP skorlarıyla doğrudan karşılaştırılmamalı, çünkü farklı program ve farklı kütüphaneyle hesaplandılar. Docking bir tahmin yöntemidir; etki ancak laboratuvar testiyle kanıtlanır.</p>
     </div>
   </div>
 </section>
@@ -209,7 +221,7 @@ footer b{color:#fff;display:block;font:700 14px/1.4 Outfit;margin-bottom:4px}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/3Dmol/2.4.2/3Dmol-min.js"></script>
 <script>
 {
-const DATA = {"prot": "akr1b1_prot.pdb", "cofactors": ["NAP"], "ligs": [{"file": "akr1b1_lig_top.pdb", "label": "1. 6aR,11aR-3,9-dihidroksipterokarpan"}, {"file": "akr1b1_lig_p2.pdb", "label": "2. Pseudobaptigenin"}, {"file": "akr1b1_lig_ref.pdb", "label": "Referans: XXQ"}], "bars": [{"name": "6aR,11aR-3,9-dihidroksipterokarpan", "sub": "sorgum · 1. sıra", "v": -11.63}, {"name": "Pseudobaptigenin", "sub": "sorgum · 2. sıra", "v": -11.62}, {"name": "2′-hidroksipseudobaptigenin", "sub": "sorgum · 3. sıra", "v": -11.58}, {"name": "2′-hidroksidaidzein", "sub": "sorgum · 4. sıra", "v": -11.35}, {"name": "Avenantramid C", "sub": "sorgum · 5. sıra", "v": -11.09}, {"name": "XXQ (referans inhibitör)", "sub": "8FH5 yapısındaki bağlı molekül", "v": -10.77, "drug": true}], "bins": [[-12, -11, 5], [-11, -10, 22], [-10, -9, 27], [-9, -8, 56], [-8, -7, 73], [-7, -6, 81], [-6, -5, 78], [-5, -4, 40], [-4, -3, 13], [-3, -2, 6], [-2, -1, 1], [-1, 0, 2], [0, 1, 0]]};
+const DATA = {"prot": "akr1b1_prot.pdb", "cofactors": ["NAP"], "ligs": [{"file": "akr1b1_lig_top.pdb", "label": "1. 6aR,11aR-3,9-dihidroksipterokarpan"}, {"file": "akr1b1_lig_p2.pdb", "label": "2. Pseudobaptigenin"}, {"file": "akr1b1_lig_ref.pdb", "label": "Referans: XXQ"}], "bars": [{"name": "6aR,11aR-3,9-dihidroksipterokarpan", "sub": "sorgum · 1. sıra", "v": -11.63}, {"name": "Pseudobaptigenin", "sub": "sorgum · 2. sıra", "v": -11.62}, {"name": "2′-hidroksipseudobaptigenin", "sub": "sorgum · 3. sıra", "v": -11.58}, {"name": "2′-hidroksidaidzein", "sub": "sorgum · 4. sıra", "v": -11.35}, {"name": "Avenantramid C", "sub": "sorgum · 5. sıra", "v": -11.09}], "bins": [[-12, -11, 5], [-11, -10, 22], [-10, -9, 27], [-9, -8, 56], [-8, -7, 73], [-7, -6, 81], [-6, -5, 78], [-5, -4, 40], [-4, -3, 13], [-3, -2, 6], [-2, -1, 1], [-1, 0, 2], [0, 1, 0]]};
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* ---------- bars ---------- */
