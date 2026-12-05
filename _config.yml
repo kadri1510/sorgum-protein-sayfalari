@@ -1,0 +1,6 @@
+# taslak/ klasörü GitHub Pages çıktısına dahil edilmez:
+# docking'i henüz yapılmamış sayfalar yayında görünmesin diye burada bekliyor.
+exclude:
+  - taslak
+  - scripts
+  - README.md

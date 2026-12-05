@@ -13,9 +13,10 @@ PAGES = [
     ("caii",   "Karbonik anhidraz II",  "CA II · tümör pH dengesi · docking yapıldı"),
     ("cox2",   "COX-2",                 "İltihap kaynaklı tümör · docking yapıldı"),
     ("ca12",   "Karbonik anhidraz XII", "Meme kanseri · docking yapıldı"),
-    ("ca9",    "Karbonik anhidraz IX",  "Oksijensiz tümör bölgeleri"),
-    ("akr1b1", "AKR1B1",                "Şeker yolu · kemoterapi direnci"),
-    ("esr2",   "Östrojen reseptörü β", "Hormona duyarlı kanserler"),
+    # Docking tamamlandığında eklenecek (sayfaları taslak/ altında bekliyor):
+    # ("ca9",    "Karbonik anhidraz IX",   "Oksijensiz tümör bölgeleri"),
+    # ("akr1b1", "AKR1B1",                 "Şeker yolu · kemoterapi direnci"),
+    # ("esr2",   "Östrojen reseptörü β",   "Hormona duyarlı kanserler"),
 ]
 F = "/usr/share/fonts/truetype/dejavu"
 pdfmetrics.registerFont(TTFont("DJ", f"{F}/DejaVuSans.ttf"))
