@@ -562,7 +562,7 @@ PAGES['ca12'] = dict(
          'kütüphanesi bu izoforma karşı da tarandı.',
     facts=facts([
         ('Hedef tahmininde sıklık', '%30,2', 'SwissTargetPrediction’da 3. sırada çıkan hedef'),
-        ('En iyi docking skoru', '-10,16', 'kkal/mol · LN-22 (kütüphanenin LN serisinden)'),
+        ('En iyi docking skoru', '-10,16', 'kkal/mol · LN-22 (geçici çalışma kodu, aşağıda açıklandı)'),
         ('İkinci en iyi skor', '-9,34', '5-amino-1-(5-fosfo-D-ribozil)imidazol-4-karboksilat'),
     ]),
     ligs=[('ca12_lig_top.pdb', '1. LN-22'),
@@ -583,6 +583,7 @@ PAGES['ca12'] = dict(
         ('En iyi skor -10,16.', 'Bu, CA II’de bulduğumuz en iyi değerden de güçlü bir bağlanma tahmini.'),
         ('Aynı molekül iki hedefte de iyi.', '(S)-tetrahidrodipikolinat hem CA II hem CA XII’de ilk üçte: '
          'projenin “çift hedefli ilaç” fikrini destekleyen kısım.'),
+        ('LN-22 bir isim değil, kod.', 'HPLC sonuçları listeye elle girilirken hızlıca verilmiş geçici bir çalışma etiketi; anlamlı bir kısaltma değil. Bileşiğin kimliği listedeki SMILES yapısıyla tanımlı: bir furan halkası, bir fenol eteri ve üç amid bağıyla birbirine bağlanmış glutamat benzeri birimler taşıyan büyük bir molekül.'),
         ('En iyi skoru alan molekül çok büyük.', 'LN-22’nin molekül ağırlığı 744 Da ve 26 dönebilen bağı '
          'var; Lipinski’nin iki kuralını birden çiğniyor. Yani iyi bağlansa da ağızdan alınacak bir ilaç '
          'profiline uymuyor. Onun hemen ardındaki küçük bileşikler bu açıdan daha umut verici.'),
