@@ -234,6 +234,9 @@ def build(tag, urls):
     end = h.index('</div>\n  </div>\n</section>\n\n<footer')
     h = h[:start] + NEW_RESULTS + '\n  ' + h[end:]
     h = h.replace('</style>', EXTRA_CSS + '</style>')
+    # bu sayfalarda docking yok: üstteki rozeti düzelt
+    h = h.replace('<span class="tag">Glide SP · gerçek sonuçlar</span>',
+                  '<span class="tag">Docking yapılmadı</span>')
     h = h.replace('<b>DOCKING SONUÇLARI</b><em>Bu molekül proteine ne kadar iyi tutunuyor? '
                   'Bas, sade anlatımla gör.</em>',
                   '<b>SONUÇLAR</b><em>Bu protein neden seçildi, elimizde ne var, ne eksik? '
