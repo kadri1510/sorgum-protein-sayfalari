@@ -154,7 +154,7 @@ footer b{color:#fff;display:block;font:700 14px/1.4 Outfit;margin-bottom:4px}
       <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
         stroke-width="2" stroke-linecap="round"><circle cx="8" cy="8" r="3.2"/><circle cx="17" cy="15" r="3.2"/>
         <path d="M10.6 9.8 14.4 13.2"/><path d="M8 2.6V4.8M2.6 8h2.2M17 19.2V21"/></svg></span>
-      <span><b>DOCKING SONUÇLARI</b><em>Bu molekül proteine ne kadar iyi tutunuyor? Bas, sade anlatımla gör.</em></span>
+      <span><b>DOCKING VE SİMÜLASYON SONUÇLARI</b><em>Bu molekül proteine ne kadar iyi tutunuyor, cepte kalıyor mu? Bas, sade anlatımla gör.</em></span>
       <span class="chev" aria-hidden="true">›</span>
     </button>
 
@@ -204,7 +204,39 @@ footer b{color:#fff;display:block;font:700 14px/1.4 Outfit;margin-bottom:4px}
           <p class="note">MA = molekül ağırlığı (500’ün altı iyi), LogP = yağda çözünme (5’in altı iyi), TPSA = polar yüzey (140 Å²’nin altı iyi). “İhlal” sütunu Lipinski’nin dört kuralından kaçını çiğnediğini gösterir; 0 ihlal = ağızdan alınabilecek ilaç adayı profiline uyuyor. Bu değerler bileşiğin kendi yapısından (SMILES) RDKit ile hesaplandı.</p>
         </div>
       </div>
-      
+
+      <div class="rgrid">
+        <div class="card">
+          <h3>Molekül cepte gerçekten kalıyor mu? 50 nanosaniyelik test</h3>
+          <p class="sub">Docking tek bir donmuş kareye bakar: “bu molekül bu cebe sığıyor mu?”
+            Moleküler dinamik ise filmi oynatır. En iyi skorlu bileşiğimizi, scopolini, suyun
+            içinde ve vücut sıcaklığında 50 nanosaniye boyunca izledik. Soru şuydu: yukarıdaki
+            yerleşim gerçekçi mi, yoksa bilgisayarın tek karede uydurduğu bir duruş mu?</p>
+          <table><thead><tr><th>Ölçüm</th><th style="text-align:right">Sonuç</th></tr></thead>
+            <tbody>
+              <tr><td>Scopolinin docking pozundan sapması</td><td class="n">0,143 nm</td></tr>
+              <tr><td>Proteinin omurga sapması</td><td class="n">0,125 nm</td></tr>
+              <tr><td>Protein–ligand hidrojen bağı, ortalama</td><td class="n">2,4</td></tr>
+              <tr><td>En yakın temas mesafesi, en yüksek değer</td><td class="n">0,229 nm</td></tr>
+              <tr><td>Ağırlık merkezinin 50 ns'deki kayması</td><td class="n">0,4 Å</td></tr>
+            </tbody></table>
+          <p class="note">Bileşik 50 nanosaniye boyunca cepten çıkmadı: sapması 0,2 nm eşiğinin
+            altında kaldı, hidrojen bağları hiç kopmadı ve proteinle teması hiçbir karede kesilmedi.
+            Yani docking'in bulduğu yerleşim, molekül suyun içinde serbestçe hareket edebildiğinde
+            de korundu. <b>Yukarıdaki 3B görüntüde “MD: 0 ns + 50 ns” düğmesine basarsanız iki pozu
+            üst üste görürsünüz</b> — turuncu koşunun başı, yeşil 50 nanosaniye sonrası.</p>
+          <p class="note">Bu sonuç bileşiğin enzimi inhibe ettiğini ya da tedavi edici olduğunu
+            göstermez; onun için laboratuvar deneyi gerekir. Scopolin için bağımsız deneysel veri
+            mevcut: sıçan modelinde PGE<sub>2</sub> sentezini baskıladığı ölçülmüştür (PMID 24055469),
+            ki PGE<sub>2</sub> doğrudan COX-2'nin ürünüdür.</p>
+          <p class="note">Hesap: GROMACS 2024.5, AMBER99SB-ILDN kuvvet alanı, ligand parametreleri
+            GAFF2 ve AM1-BCC yükleri, TIP3P suyu, 0,15 M NaCl, 67.798 atomluk sistem, 300 K ve 1 bar,
+            2 fs adım, PME elektrostatik. Enerji minimizasyonu ile 100'er ps NVT ve NPT dengelemesinin
+            ardından 50 ns üretim koşusu. 5KIR'deki kobalt-protoporfirin ve şeker zincirleri modele
+            dahil edilmedi; scopolinin bağlandığı cep bu gruplardan 15 Å'den uzaktadır.</p>
+        </div>
+      </div>
+
       <p class="note">Not: Skorlar ve 3B pozlar projenin kendi COX2 Glide SP dosyasından okundu. Sunumda bu hedef için 317 bileşik yazıyor; sonuç dosyasında skor almış 326 bileşik var, sayfada dosyadaki sayı kullanıldı.</p>
     </div>
   </div>
@@ -213,7 +245,7 @@ footer b{color:#fff;display:block;font:700 14px/1.4 Outfit;margin-bottom:4px}
 <footer class="band">
   <div class="wrap">
     <div><b>Nasıl yapıldı</b>425 sorgum bileşiği SMILES olarak toplandı, LigPrep ile 3B hazırlandı, PAINS filtresiyle 38 reaktif bileşik atıldı, Tanimoto benzerliğine göre en çeşitli 50 molekül seçildi. SwissTargetPrediction ile hedef tahmini yapıldı, en sık çıkan hedeflere Glide SP ile docking uygulandı.</div>
-    <div><b>Yapı ve veri</b>Protein: PDB 5KIR. Schrödinger Protein Preparation ile hazırlanmış hali. Skorlar ve 3B pozlar bu projenin kendi Glide SP çıktılarından alındı.</div>
+    <div><b>Yapı ve veri</b>Protein: PDB 5KIR. Schrödinger Protein Preparation ile hazırlanmış hali. Skorlar ve 3B pozlar bu projenin kendi Glide SP çıktılarından alındı. En iyi bileşik scopolin için ayrıca 50 ns moleküler dinamik simülasyonu yapıldı (GROMACS 2024.5); MD pozları buradaki protein yapısına 551 Cα üzerinden oturtuldu.</div>
     <div><b>Diğer hedefler</b>
       <div class="nav"><a href="../caii/">Karbonik anhidraz II</a><a href="../ca12/">Karbonik anhidraz XII</a><a href="../akr1b1/">AKR1B1</a></div></div>
   </div>
@@ -222,7 +254,7 @@ footer b{color:#fff;display:block;font:700 14px/1.4 Outfit;margin-bottom:4px}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/3Dmol/2.4.2/3Dmol-min.js"></script>
 <script>
 {
-const DATA = {"prot": "cox2_prot.pdb", "cofactors": ["COH", "HEM"], "ligs": [{"file": "cox2_lig_top.pdb", "label": "1. Scopolin"}, {"file": "cox2_lig_k.pdb", "label": "2. (S)-N-metilkoklaurin"}, {"file": "cox2_lig_resv.pdb", "label": "3. trans-Resveratrol"}], "bars": [{"name": "Scopolin", "sub": "sorgum · 1. sıra", "v": -9.628}, {"name": "Celebrex (selekoksib)", "sub": "ilaç · seçici COX-2 inhibitörü", "v": -9.5, "drug": true}, {"name": "(S)-N-metilkoklaurin", "sub": "sorgum · 2. sıra", "v": -9.16}, {"name": "trans-Resveratrol", "sub": "sorgum · 3. sıra", "v": -9.108}, {"name": "Vioxx (rofekoksib)", "sub": "ilaç · kıyas", "v": -9.1, "drug": true}, {"name": "ent-Kaurenol", "sub": "sorgum · 5. sıra", "v": -9.0}, {"name": "Voltaren / Dikloron", "sub": "ilaç · diklofenak", "v": -7.8, "drug": true}], "bins": [[-10, -9, 4], [-9, -8, 18], [-8, -7, 47], [-7, -6, 79], [-6, -5, 87], [-5, -4, 50], [-4, -3, 26], [-3, -2, 12], [-2, -1, 2], [-1, 0, 1]]};
+const DATA = {"prot": "cox2_prot.pdb", "cofactors": ["COH", "HEM"], "ligs": [{"file": "cox2_lig_top.pdb", "label": "1. Scopolin"}, {"file": "cox2_lig_k.pdb", "label": "2. (S)-N-metilkoklaurin"}, {"file": "cox2_lig_resv.pdb", "label": "3. trans-Resveratrol"}, {"file": "cox2_md_poz.pdb", "label": "MD: 0 ns + 50 ns", "md": true}], "bars": [{"name": "Scopolin", "sub": "sorgum · 1. sıra", "v": -9.628}, {"name": "Celebrex (selekoksib)", "sub": "ilaç · seçici COX-2 inhibitörü", "v": -9.5, "drug": true}, {"name": "(S)-N-metilkoklaurin", "sub": "sorgum · 2. sıra", "v": -9.16}, {"name": "trans-Resveratrol", "sub": "sorgum · 3. sıra", "v": -9.108}, {"name": "Vioxx (rofekoksib)", "sub": "ilaç · kıyas", "v": -9.1, "drug": true}, {"name": "ent-Kaurenol", "sub": "sorgum · 5. sıra", "v": -9.0}, {"name": "Voltaren / Dikloron", "sub": "ilaç · diklofenak", "v": -7.8, "drug": true}], "bins": [[-10, -9, 4], [-9, -8, 18], [-8, -7, 47], [-7, -6, 79], [-6, -5, 87], [-5, -4, 50], [-4, -3, 26], [-3, -2, 12], [-2, -1, 2], [-1, 0, 1]]};
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* ---------- bars ---------- */
@@ -297,6 +329,12 @@ const styleProtein = () => {
 };
 const styleLig = () => {
   if (!ligModel) return;
+  if (current && current.md) {
+    /* MD karsilastirmasi: L = kosunun basi (turuncu), M = 50 ns sonra (yesil) */
+    ligModel.setStyle({ chain: 'L' }, { stick: { radius: 0.2, colorscheme: 'orangeCarbon' } });
+    ligModel.setStyle({ chain: 'M' }, { stick: { radius: 0.2, colorscheme: 'greenCarbon' } });
+    return;
+  }
   ligModel.setStyle({}, { stick: { radius: 0.21, colorscheme: 'orangeCarbon' },
     sphere: { radius: 0.34, colorscheme: 'orangeCarbon' } });
 };
